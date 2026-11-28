@@ -15,6 +15,7 @@ const FRAMEWORK = [
       "CMA (Licensing and Approval) Regulations 2025",
       "CMA (Conduct of Business) Regulations 2025",
       "Securities Central Depositories Act (Cap. 60)",
+      "2026 public-exposure drafts open for comment (GSS bonds, ESG disclosure)",
     ],
   },
   {

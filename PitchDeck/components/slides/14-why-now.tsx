@@ -24,7 +24,7 @@ const REASONS = [
   {
     icon: Clock,
     heading: "SME financing urgency",
-    body: "GROW's 2026 grant call and CMA's export-revolution framing signal government priority. First-mover infrastructure advantage is available to those who build it right.",
+    body: "CMA's own 2026 publications make SME capital access a national capital-markets priority, and its 2026 public-exposure drafts show the framework still expanding. First-mover infrastructure advantage is available to those who build it right.",
   },
 ];
 
