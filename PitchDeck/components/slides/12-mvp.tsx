@@ -60,7 +60,7 @@ export default function MVPSlide() {
     <Slide ariaLabel="MVP — 8-week Bridge programme">
       <Reveal>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <SectionLabel index="11" title="MVP" />
+          <SectionLabel index="12" title="MVP" />
           <Badge variant="outline">8-week Bridge · Solana Devnet · simulated flow</Badge>
         </div>
       </Reveal>

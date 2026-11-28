@@ -62,6 +62,10 @@ export default function ProblemSlide() {
             <p className="mt-3 font-mono text-[10px] tracking-wider text-smoke">
               Raising access to 44% could unlock USD 277.6M in financial-sector revenue (GROW / MGLSD, 2025).
             </p>
+            <p className="mt-1.5 font-mono text-[10px] tracking-wider text-smoke">
+              CMA Uganda (Jul 2026): &quot;bank loans are often short-term, expensive, and
+              require substantial collateral&quot; — cmauganda.co.ug
+            </p>
           </Reveal>
         </div>
 
