@@ -58,10 +58,14 @@ export default function OpportunitySlide() {
       </Reveal>
 
       <Reveal delay={200}>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-fog md:text-base">
-          CMA Uganda data and the MTN / Airtel IPOs prove domestic investor appetite.
-          Yet no accessible, legally structured pathway exists for SMEs to raise equity.
-        </p>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-fog md:text-base">
+              CMA Uganda data and the MTN / Airtel IPOs prove domestic investor appetite.
+              Yet no accessible, legally structured pathway exists for SMEs to raise equity.
+            </p>
+            <p className="mt-2 font-mono text-[10px] tracking-wider text-smoke">
+              CMA Uganda (Jul 2026): capital markets are &quot;another source of finance
+              that remains largely untapped in Uganda&quot;
+            </p>
       </Reveal>
 
       <Reveal delay={320}>
