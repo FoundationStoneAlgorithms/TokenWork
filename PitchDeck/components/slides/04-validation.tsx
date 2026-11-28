@@ -17,14 +17,14 @@ const SOURCES = [
     icon: Landmark,
     heading: "What the regulator is doing",
     body:
-      "Offer of Securities and Licensing and Approval Regulations 2025 are live. 2026 public-exposure drafts — GSS Bond Guidelines, ESG Disclosure Guidelines, Civil Penalties Regulations — are open for public comment.",
+      "The CMA (Offer of Securities) and (Licensing and Approval) Regulations 2025 are live, and 2026 public-exposure drafts — GSS Bond Guidelines, ESG Disclosure Guidelines, Civil Penalties Regulations — are open for public comment.",
     caption: "CMA draft laws — public exposure 2026",
   },
   {
     icon: Globe,
     heading: "What others document",
     body:
-      "GROW (2025): 2.57M Ugandan enterprises, 25% with formal credit access. The same diagnosis crosses borders: a decade ago, the DG of Nigeria's SEC described African finance as bank-dominated and called for developed capital markets.",
+      "GROW (2025): 2.57M Ugandan enterprises, 25% with formal credit access. The same diagnosis crosses borders: as far back as 2010, the DG of Nigeria's SEC described African finance as bank-dominated and called for developed capital markets.",
     caption: "GROW / MGLSD 2025 · A. Oteh, SEC Nigeria (2010), CMA research library",
   },
 ];
