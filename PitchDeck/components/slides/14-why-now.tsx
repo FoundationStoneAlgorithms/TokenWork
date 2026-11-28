@@ -32,7 +32,7 @@ export default function WhyNowSlide() {
   return (
     <Slide ariaLabel="Why now — timing and market conditions">
       <Reveal>
-        <SectionLabel index="13" title="Why Now" />
+        <SectionLabel index="14" title="Why Now" />
       </Reveal>
 
       <Reveal delay={100}>

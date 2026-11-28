@@ -54,7 +54,7 @@ export default function LegalSlide() {
     <Slide ariaLabel="Legal and regulatory — Uganda-first framework">
       <Reveal>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <SectionLabel index="09" title="Legal & Regulatory" />
+          <SectionLabel index="10" title="Legal & Regulatory" />
           <Badge variant="outline">desk research · counsel pending</Badge>
         </div>
       </Reveal>

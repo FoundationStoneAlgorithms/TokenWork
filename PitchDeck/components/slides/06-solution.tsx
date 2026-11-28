@@ -29,7 +29,7 @@ export default function SolutionSlide() {
     <Slide ariaLabel="The solution — integrated capital markets infrastructure">
       <Reveal>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <SectionLabel index="05" title="The Solution" />
+          <SectionLabel index="06" title="The Solution" />
           <Badge variant="outline">Uganda-first · multi-jurisdiction by design</Badge>
         </div>
       </Reveal>

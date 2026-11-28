@@ -36,7 +36,7 @@ export default function TechnologySlide() {
   return (
     <Slide ariaLabel="Technology — the stack">
       <Reveal>
-        <SectionLabel index="10" title="Technology" />
+        <SectionLabel index="11" title="Technology" />
       </Reveal>
 
       <Reveal delay={100}>

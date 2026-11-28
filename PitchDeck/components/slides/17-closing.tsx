@@ -11,7 +11,7 @@ export default function ClosingSlide() {
     <Slide ariaLabel="Closing — TokenWork">
       <div className="w-full">
         <Reveal>
-          <SectionLabel index="16" title="Closing" />
+          <SectionLabel index="17" title="Closing" />
         </Reveal>
 
         <div className="mt-10 text-center">

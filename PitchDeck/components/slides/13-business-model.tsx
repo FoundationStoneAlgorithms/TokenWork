@@ -33,7 +33,7 @@ export default function BusinessModelSlide() {
     <Slide ariaLabel="Business model — high level">
       <Reveal>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <SectionLabel index="12" title="Business Model" />
+          <SectionLabel index="13" title="Business Model" />
           <Badge variant="outline">directional — shaped by pilot learning</Badge>
         </div>
       </Reveal>
