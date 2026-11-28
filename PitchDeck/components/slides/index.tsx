@@ -2,6 +2,7 @@ import type { SlideMeta } from "@/components/presentation/presentation";
 import CoverSlide from "./01-cover";
 import ProblemSlide from "./02-problem";
 import OpportunitySlide from "./03-opportunity";
+import ValidationSlide from "./04-validation";
 import InsightSlide from "./05-insight";
 import SolutionSlide from "./06-solution";
 import HowItWorksSlide from "./07-how-it-works";
@@ -20,6 +21,7 @@ export const slideIds = [
   "cover",
   "problem",
   "opportunity",
+  "validation",
   "insight",
   "solution",
   "how-it-works",
@@ -39,6 +41,7 @@ export const slides: SlideMeta[] = [
   { id: "cover", num: "01", title: "Cover", component: () => <CoverSlide /> },
   { id: "problem", num: "02", title: "The Problem", component: () => <ProblemSlide /> },
   { id: "opportunity", num: "03", title: "The Opportunity", component: () => <OpportunitySlide /> },
+  { id: "validation", num: "04", title: "Independently Documented", component: () => <ValidationSlide /> },
   { id: "insight", num: "05", title: "The Insight", component: () => <InsightSlide /> },
   { id: "solution", num: "06", title: "The Solution", component: () => <SolutionSlide /> },
   { id: "how-it-works", num: "07", title: "How It Works", component: () => <HowItWorksSlide /> },
