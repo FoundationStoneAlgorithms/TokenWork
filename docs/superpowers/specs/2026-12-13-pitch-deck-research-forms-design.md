@@ -61,9 +61,6 @@ Tally cannot be the store: its API can list, read and delete submissions but has
 
   | Column | Type | Notes |
   |---|---|---|
----|---|
-  | Column | Type | Notes |
-  |---|---|---|
   | `id` | uuid | Primary key |
   | `audience` | text | One of the four keys, enforced by a check constraint |
   | `respondent_code` | text | The respondent's chosen code, may be empty |
