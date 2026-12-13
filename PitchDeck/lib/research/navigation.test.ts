@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { initialSlideIndex, slidePath, isResearchInteraction } from "./navigation.ts";
+import { initialSlideIndex, slidePath, isResearchInteraction, stopResearchGesture } from "./navigation.ts";
 
 const ids = ["cover", "closing", "research"];
 test("resolves research and existing named, numeric, and legacy links", () => {
@@ -24,4 +24,18 @@ test("only a marked interaction region pauses presentation gestures", () => {
   assert.equal(isResearchInteraction(outside), false);
   assert.equal(isResearchInteraction(null), false);
   assert.equal(isResearchInteraction({}), false);
+});
+
+test("research gestures stop before they can drive slide navigation", () => {
+  let stopped = false;
+  const event = {
+    target: { closest: (selector: string) => selector === "[data-research-interaction]" ? {} : null },
+    stopPropagation: () => {
+      stopped = true;
+    },
+  };
+
+  assert.equal(stopResearchGesture(event), true);
+  assert.equal(stopped, true);
+  assert.equal(stopResearchGesture({ target: { closest: () => null }, stopPropagation: () => assert.fail("should not stop outside gestures") }), false);
 });

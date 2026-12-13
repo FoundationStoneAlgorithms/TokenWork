@@ -16,6 +16,25 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+function isJunkText(value: string, question: Question): boolean {
+  const text = value.trim();
+  if (!text) return false;
+  if (question.id === "respondent_code" || question.id === "name") return false;
+  if (/<\/?[a-z][\s\S]*>/i.test(text) || /\bjavascript:/i.test(text)) return true;
+
+  const alphanumeric = text.replace(/[^a-z0-9]/gi, "");
+  if (!alphanumeric) return true;
+  if (alphanumeric.length >= 4 && new Set(alphanumeric.toLowerCase()).size === 1) return true;
+  if (/^(?:https?:\/\/|www\.)\S+$/i.test(text)) return true;
+
+  const words = text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  const filler = new Set(["asdf", "qwer", "test", "testing", "junk", "spam", "blah", "lorem", "ipsum"]);
+  if (words.length > 0 && words.every((word) => filler.has(word))) return true;
+  if (question.type === "long-text" && words.length > 1 && new Set(words).size === 1) return true;
+
+  return false;
+}
+
 function validAnswer(question: Question, value: unknown): value is Answer {
   switch (question.type) {
     case "choice":
@@ -28,7 +47,9 @@ function validAnswer(question: Question, value: unknown): value is Answer {
       return typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 5;
     default:
       if (typeof value !== "string" || value.length > question.maxLength) return false;
-      return question.type !== "email" || value.trim() === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+      if (question.type === "email") return value.trim() === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+      if (question.type === "phone") return value.trim() === "" || /^\+?[\d][\d\s().-]{5,39}$/.test(value.trim());
+      return !isJunkText(value, question);
   }
 }
 

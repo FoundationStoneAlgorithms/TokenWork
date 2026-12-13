@@ -69,11 +69,28 @@ test("validates each answer shape, allowed choices, and integer scale bounds", (
   })).status, "valid");
 });
 
+test("rejects obvious junk and unsafe free-text answers", () => {
+  for (const answers of [
+    { profile: "aaaaaa" },
+    { profile: "https://spam.example" },
+    { capital_attempt: "asdf asdf asdf" },
+    { workflow_trust: "<script>alert('x')</script>" },
+    { feedback_timing: "!!!" },
+  ]) assert.equal(validateSubmission(submission(answers)).status, "invalid");
+
+  assert.equal(validateSubmission(submission({
+    profile: "Agriculture founder in Kampala",
+    capital_attempt: "Raised working capital from family after a bank loan took too long.",
+  })).status, "valid");
+});
+
 test("enforces text, respondent code, email, and phone length boundaries", () => {
+  const meaningfulText = (limit: number) => "Uganda market research ".repeat(Math.ceil(limit / 23)).slice(0, limit);
   for (const [id, limit] of [["capital_attempt", 4000], ["profile", 200],
     ["respondent_code", 200], ["name", 200], ["phone", 40]] as const) {
     const contactPermission = id === "name" || id === "phone" ? { follow_up: "Yes" } : {};
-    assert.equal(validateSubmission(submission({ ...contactPermission, [id]: "x".repeat(limit) })).status, "valid");
+    const validValue = id === "phone" ? "+256 700 000 000" : meaningfulText(limit);
+    assert.equal(validateSubmission(submission({ ...contactPermission, [id]: validValue })).status, "valid");
     assert.equal(validateSubmission(submission({ ...contactPermission, [id]: "x".repeat(limit + 1) })).status, "invalid");
   }
   assert.equal(validateSubmission(submission({ follow_up: "Yes", email: `${"a".repeat(194)}@x.org` })).status, "valid");

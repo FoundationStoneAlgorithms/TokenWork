@@ -19,3 +19,9 @@ export function isResearchInteraction(target: unknown): boolean {
   }
   return Boolean(target.closest("[data-research-interaction]"));
 }
+
+export function stopResearchGesture(event: { target: unknown; stopPropagation: () => void }): boolean {
+  if (!isResearchInteraction(event.target)) return false;
+  event.stopPropagation();
+  return true;
+}

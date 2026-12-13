@@ -3,22 +3,25 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, LoaderCircle } from "lucide-react";
 import { forms, getForm, introduction, surveyTitle, thankYou, type Answer, type Answers, type Question, type ResearchForm } from "@/lib/research/forms";
+import { stopResearchGesture } from "@/lib/research/navigation";
+import { validateSubmission } from "@/lib/research/validation";
 
 const inputClass = "mt-2 w-full border border-line-strong bg-ink-soft px-4 py-3 text-sm text-cream placeholder:text-smoke focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30";
 const buttonClass = "inline-flex min-h-12 items-center justify-center gap-2 border border-gold/50 px-5 py-3 text-sm font-medium text-cream transition-colors hover:border-gold-bright hover:bg-raise-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-50";
 
-function QuestionField({ question, value, onChange }: { question: Question; value: Answer | undefined; onChange: (value: Answer) => void }) {
+function QuestionField({ question, value, error, onChange }: { question: Question; value: Answer | undefined; error?: string; onChange: (value: Answer) => void }) {
   const id = `research-${question.id}`;
+  const errorId = `${id}-error`;
   const textValue = typeof value === "string" ? value : "";
   const checkedValues = Array.isArray(value) ? value : [];
   return (
     <fieldset className="min-w-0">
       <legend className="text-sm leading-relaxed text-cream">{question.label}</legend>
       {(question.type === "text" || question.type === "email" || question.type === "phone") && (
-        <input id={id} name={question.id} className={inputClass} type={question.type === "email" ? "email" : question.type === "phone" ? "tel" : "text"} maxLength={question.maxLength} value={textValue} onChange={(event) => onChange(event.target.value)} autoComplete={question.id === "phone" ? "tel" : question.id === "email" ? "email" : "off"} placeholder={question.id === "phone" ? "+256 …" : "Your answer"} />
+        <input id={id} name={question.id} className={inputClass} type={question.type === "email" ? "email" : question.type === "phone" ? "tel" : "text"} maxLength={question.maxLength} value={textValue} onChange={(event) => onChange(event.target.value)} autoComplete={question.id === "phone" ? "tel" : question.id === "email" ? "email" : "off"} placeholder={question.id === "phone" ? "+256 …" : "Your answer"} aria-invalid={Boolean(error)} aria-describedby={error ? errorId : undefined} />
       )}
       {question.type === "long-text" && (
-        <textarea id={id} name={question.id} className={`${inputClass} min-h-32 resize-y`} maxLength={question.maxLength} value={textValue} onChange={(event) => onChange(event.target.value)} />
+        <textarea id={id} name={question.id} className={`${inputClass} min-h-32 resize-y`} maxLength={question.maxLength} value={textValue} onChange={(event) => onChange(event.target.value)} aria-invalid={Boolean(error)} aria-describedby={error ? errorId : undefined} />
       )}
       {question.type === "choice" && (
         <div className="mt-3 flex flex-wrap gap-3">
@@ -44,6 +47,7 @@ function QuestionField({ question, value, onChange }: { question: Question; valu
           </div>
         </div>
       )}
+      {error && <p id={errorId} className="mt-2 text-xs text-fail" role="alert">{error}</p>}
     </fieldset>
   );
 }
@@ -64,6 +68,7 @@ function AudienceForm({ form, onBack, onComplete }: { form: ResearchForm; onBack
   const [answers, setAnswers] = useState<Answers>({});
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
   const [followUp, setFollowUp] = useState("");
   const consented = Array.isArray(answers.consent) && answers.consent.includes("I consent");
   const grouped = useMemo(() => form.questions.reduce<Record<string, Question[]>>((all, question) => {
@@ -72,6 +77,12 @@ function AudienceForm({ form, onBack, onComplete }: { form: ResearchForm; onBack
   }, {}), [form]);
   function change(id: string, value: Answer) {
     setAnswers((current) => ({ ...current, [id]: value }));
+    setValidationErrors((current) => {
+      if (!current[id]) return current;
+      const next = { ...current };
+      delete next[id];
+      return next;
+    });
     if (id === "follow_up") {
       setFollowUp(String(value));
       if (value === "Yes") setAnswers((current) => ({ ...current, follow_up: value, phone: current.phone || "+256" }));
@@ -81,6 +92,12 @@ function AudienceForm({ form, onBack, onComplete }: { form: ResearchForm; onBack
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!consented || pending) return;
+    const validation = validateSubmission({ audience: form.key, answers, website: "" });
+    if (validation.status === "invalid") {
+      setValidationErrors(validation.errors);
+      setError("Please fix the highlighted answers before submitting.");
+      return;
+    }
     setPending(true);
     setError("");
     try {
@@ -104,7 +121,7 @@ function AudienceForm({ form, onBack, onComplete }: { form: ResearchForm; onBack
       {Object.entries(grouped).map(([section, questions]) => <section key={section} className="border-t border-line pt-6">
         <h3 className="mb-5 font-mono text-[10px] tracking-[0.25em] text-gold uppercase">{section}</h3>
         <div className="grid gap-6 md:grid-cols-2">{questions.filter((question) => !(question.section.startsWith("Follow-up") && question.id !== "follow_up" && followUp !== "Yes")).map((question) => <div key={question.id} className={question.type === "long-text" ? "md:col-span-2" : ""}>
-          <QuestionField question={question} value={answers[question.id]} onChange={(value) => change(question.id, value)} />
+          <QuestionField question={question} value={answers[question.id]} error={validationErrors[question.id]} onChange={(value) => change(question.id, value)} />
         </div>)}</div>
       </section>)}
       {error && <p role="alert" className="border border-fail/40 bg-fail-soft p-4 text-sm text-cream">{error}</p>}
@@ -136,7 +153,7 @@ export function ResearchFormPanel() {
   if (complete) content = <div className="mx-auto max-w-2xl py-16 text-center"><span className="mx-auto flex size-14 items-center justify-center border border-ok/40 bg-ok-soft text-ok"><Check aria-hidden="true" /></span><h2 className="mt-6 font-display text-3xl text-cream">Thank you</h2><p className="mt-4 text-base leading-relaxed text-fog">{thankYou}</p></div>;
   else if (selected) content = <AudienceForm key={selected.key} form={selected} onBack={() => select(null)} onComplete={() => setComplete(true)} />;
   else content = <><p className="mb-5 text-sm text-fog">Choose the audience that best describes you.</p><AudiencePicker onSelect={select} /></>;
-  return <div data-research-interaction className="mx-auto h-full max-w-5xl overflow-y-auto overscroll-contain px-5 py-8 text-left [touch-action:pan-y] [user-select:text] sm:px-8 md:py-10" onWheel={(event) => event.stopPropagation()} onTouchStart={(event) => event.stopPropagation()} onTouchEnd={(event) => event.stopPropagation()} onTouchMove={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
+  return <div data-research-interaction className="mx-auto h-full max-w-5xl overflow-y-auto overscroll-contain px-5 py-8 text-left [touch-action:pan-y] [user-select:text] sm:px-8 md:py-10" onWheelCapture={stopResearchGesture} onTouchStartCapture={stopResearchGesture} onTouchEndCapture={stopResearchGesture} onTouchMoveCapture={stopResearchGesture} onKeyDown={(event) => event.stopPropagation()}>
     <div className="mb-7 flex items-center justify-between gap-4 border-b border-line pb-4"><p className="font-mono text-[10px] tracking-[0.2em] text-gold uppercase">Independent market research</p>{selected && !complete && <p className="font-mono text-[10px] text-smoke">{selected.title}</p>}</div>
     {content}
   </div>;
