@@ -16,6 +16,7 @@ import WhyNowSlide from "./14-why-now";
 import RoadmapSlide from "./15-roadmap";
 import TheAskSlide from "./16-the-ask";
 import ClosingSlide from "./17-closing";
+import ResearchSlide from "./18-research";
 
 export const slideIds = [
   "cover",
@@ -35,6 +36,7 @@ export const slideIds = [
   "roadmap",
   "the-ask",
   "closing",
+  "research",
 ] as const;
 
 export const slides: SlideMeta[] = [
@@ -55,4 +57,5 @@ export const slides: SlideMeta[] = [
   { id: "roadmap", num: "15", title: "Roadmap", component: () => <RoadmapSlide /> },
   { id: "the-ask", num: "16", title: "The Ask", component: () => <TheAskSlide /> },
   { id: "closing", num: "17", title: "Closing", component: () => <ClosingSlide /> },
+  { id: "research", num: "18", title: "Market Research", component: () => <ResearchSlide /> },
 ];

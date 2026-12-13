@@ -1,6 +1,6 @@
 # Pitch deck research forms (slide 18)
 
-- Status: design agreed in chat 2026-12-13; awaiting review of this written spec
+- Status: approved by the user in chat 2026-12-13; implementation authorized
 - Owner and author: @YodHeVauHe
 - Related: PR #36 (`issue-35-cma-validation`, defines slides 01-17), PR #29 and PR #30 (the four Tally surveys, issue #2)
 - Supersedes for new responses: the "raw answers stay in Tally" decision in `docs/superpowers/specs/2026-11-20-phase0-survey-instrument-design.md` (branch `issue-2-phase0-survey-design`)
