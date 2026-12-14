@@ -23,7 +23,7 @@ import { VerificationFlowBackground } from "./verification-flow-background";
 import { ProgressIndicator } from "./progress-indicator";
 import { SlideNavigation } from "./slide-navigation";
 import { KeyboardHelp } from "./keyboard-help";
-import { initialSlideIndex, isResearchInteraction, slidePath, stopResearchGesture } from "@/lib/research/navigation";
+import { initialSlideIndex, isResearchInteraction, shouldScrollSlideContent, slidePath } from "@/lib/research/navigation";
 
 export type SlideMeta = {
   id: string;
@@ -178,7 +178,10 @@ export function Presentation({ slides }: { slides: SlideMeta[] }) {
 
   useEffect(() => {
     const onWheel = (e: WheelEvent) => {
-      if (stopResearchGesture(e)) return;
+      if (shouldScrollSlideContent(e.target, e.deltaX, e.deltaY)) {
+        wheelAccRef.current = 0;
+        return;
+      }
       const now = Date.now();
       if (now < lockUntilRef.current) return;
       wheelAccRef.current += Math.abs(e.deltaY) + Math.abs(e.deltaX);
@@ -195,7 +198,7 @@ export function Presentation({ slides }: { slides: SlideMeta[] }) {
 
   useEffect(() => {
     const onStart = (e: TouchEvent) => {
-      if (stopResearchGesture(e)) {
+      if (isResearchInteraction(e.target)) {
         touchXRef.current = null;
         return;
       }
@@ -203,7 +206,7 @@ export function Presentation({ slides }: { slides: SlideMeta[] }) {
     };
     const onEnd = (e: TouchEvent) => {
       if (touchXRef.current === null) return;
-      if (stopResearchGesture(e)) {
+      if (isResearchInteraction(e.target)) {
         touchXRef.current = null;
         return;
       }
