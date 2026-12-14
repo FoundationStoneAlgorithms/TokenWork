@@ -11,6 +11,7 @@ import {
 import { Slide } from "@/components/presentation/slide";
 import { SectionLabel } from "@/components/presentation/section-label";
 import { Reveal } from "@/components/presentation/reveal";
+import { SourceLink } from "@/components/presentation/source-link";
 
 const BARRIERS = [
   { icon: Lock, name: "Collateral", risk: "Unattainable for most SMEs" },
@@ -60,11 +61,18 @@ export default function ProblemSlide() {
               </div>
             </div>
             <p className="mt-3 font-mono text-[10px] tracking-wider text-smoke">
-              Raising access to 44% could unlock USD 277.6M in financial-sector revenue (GROW / MGLSD, 2025).
+              Raising access to 44% could unlock USD 277.6M in financial-sector revenue (
+              <SourceLink href="https://grow.go.ug/uganda-moves-to-expand-financing-for-women-entrepreneurs/">
+                GROW / MGLSD, 2025
+              </SourceLink>
+              ).
             </p>
             <p className="mt-1.5 font-mono text-[10px] tracking-wider text-smoke">
               CMA Uganda (Jul 2026): &quot;bank loans are often short-term, expensive, and
-              require substantial collateral&quot; — cmauganda.co.ug
+              require substantial collateral&quot; —{" "}
+              <SourceLink href="https://cmauganda.co.ug/2026/07/06/beyond-coffee-and-gold-how-capital-markets-can-power-ugandas-export-revolution/">
+                Beyond Coffee and Gold
+              </SourceLink>
             </p>
           </Reveal>
         </div>

@@ -4,6 +4,7 @@ import { CircleArrowUp } from "lucide-react";
 import { Slide } from "@/components/presentation/slide";
 import { SectionLabel } from "@/components/presentation/section-label";
 import { Reveal } from "@/components/presentation/reveal";
+import { SourceLink } from "@/components/presentation/source-link";
 
 type Stat = {
   label: string;
@@ -64,7 +65,10 @@ export default function OpportunitySlide() {
             </p>
             <p className="mt-2 font-mono text-[10px] tracking-wider text-smoke">
               CMA Uganda (Jul 2026): capital markets are &quot;another source of finance
-              that remains largely untapped in Uganda&quot;
+              that remains largely untapped in Uganda&quot; —{" "}
+              <SourceLink href="https://cmauganda.co.ug/2026/07/15/capital-markets-unlocking-ugandas-long-term-financing-potential-for-sustainable-economic-transformation/">
+                Unlocking Long-Term Financing Potential
+              </SourceLink>
             </p>
       </Reveal>
 
@@ -123,8 +127,13 @@ export default function OpportunitySlide() {
             Uganda&apos;s labour force and contributes{" "}
             <span className="font-mono font-semibold">24.8%</span> of GDP — with no dedicated SME equity rail.
           </p>
-          <span className="font-mono text-[10px] tracking-wider text-fog uppercase">
-            World Bank / CMA 2026
+          <span className="flex flex-wrap gap-x-2 font-mono text-[10px] tracking-wider text-fog uppercase">
+            <SourceLink href="https://www.worldbank.org/en/country/uganda/overview">
+              World Bank, Uganda overview
+            </SourceLink>
+            <SourceLink href="https://cmauganda.co.ug/2026/07/15/capital-markets-unlocking-ugandas-long-term-financing-potential-for-sustainable-economic-transformation/">
+              CMA Uganda, Jul 2026
+            </SourceLink>
           </span>
         </div>
       </Reveal>

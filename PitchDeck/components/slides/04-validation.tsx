@@ -4,6 +4,7 @@ import { FileText, Globe, Landmark } from "lucide-react";
 import { Slide } from "@/components/presentation/slide";
 import { SectionLabel } from "@/components/presentation/section-label";
 import { Reveal } from "@/components/presentation/reveal";
+import { SourceLink } from "@/components/presentation/source-link";
 
 const SOURCES = [
   {
@@ -11,21 +12,46 @@ const SOURCES = [
     heading: "What the regulator says",
     body:
       "\u201CBank loans are often short-term, expensive, and require substantial collateral.\u201D \u201CAnother source of finance that remains largely untapped in Uganda: the capital markets.\u201D",
-    caption: "CMA Uganda, Beyond Coffee and Gold — Jul 2026",
+    sources: [{
+      label: "CMA Uganda, Beyond Coffee and Gold — Jul 2026",
+      href: "https://cmauganda.co.ug/2026/07/06/beyond-coffee-and-gold-how-capital-markets-can-power-ugandas-export-revolution/",
+    }],
   },
   {
     icon: Landmark,
     heading: "What the regulator is doing",
     body:
       "The CMA (Offer of Securities) and (Licensing and Approval) Regulations 2025 are live, and 2026 public-exposure drafts — GSS Bond Guidelines, ESG Disclosure Guidelines, Civil Penalties Regulations — are open for public comment.",
-    caption: "CMA draft laws — public exposure 2026",
+    sources: [
+      {
+        label: "GSS Bond Guidelines (2026 exposure)",
+        href: "https://cmauganda.co.ug/wp-content/plugins/download-attachments/includes/download.php?id=3dW1360KJiqQqCXxIubLtQ,,",
+      },
+      {
+        label: "ESG Disclosure Guidelines (2026 exposure)",
+        href: "https://cmauganda.co.ug/wp-content/plugins/download-attachments/includes/download.php?id=RoM5reUEq4Bog6WcIdtoaw,,",
+      },
+      {
+        label: "Civil Penalties Regulations (2026 exposure)",
+        href: "https://cmauganda.co.ug/wp-content/plugins/download-attachments/includes/download.php?id=rkzY3LuqBE9R-QPh0IYmJA,,",
+      },
+    ],
   },
   {
     icon: Globe,
     heading: "What others document",
     body:
       "GROW (2025): 2.57M Ugandan enterprises, 25% with formal credit access. The same diagnosis crosses borders: as far back as 2010, the DG of Nigeria's SEC described African finance as bank-dominated and called for developed capital markets.",
-    caption: "GROW / MGLSD 2025 · A. Oteh, SEC Nigeria (2010), CMA research library",
+    sources: [
+      {
+        label: "GROW / MGLSD 2025",
+        href: "https://grow.go.ug/uganda-moves-to-expand-financing-for-women-entrepreneurs/",
+      },
+      {
+        label: "A. Oteh, SEC Nigeria (2010), CMA research library",
+        href: "https://cmauganda.co.ug/wp-content/plugins/download-attachments/includes/download.php?id=QyUkhuDdjbMbTLgcg5sebw,,",
+      },
+    ],
   },
 ];
 
@@ -62,7 +88,12 @@ export default function ValidationSlide() {
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-fog">{s.body}</p>
               <p className="mt-4 font-mono text-[10px] tracking-wider text-smoke">
-                {s.caption}
+                {s.sources.map((source, index) => (
+                  <span key={source.href}>
+                    {index > 0 && " · "}
+                    <SourceLink href={source.href}>{source.label}</SourceLink>
+                  </span>
+                ))}
               </p>
             </div>
           ))}
