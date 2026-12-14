@@ -1,6 +1,6 @@
 # Pitch deck research forms (slide 18)
 
-- Status: approved by the user in chat 2026-12-13; implementation authorized
+- Status: superseded for UI, question content, navigation, and validation by `docs/superpowers/specs/2026-12-13-pitch-deck-research-form-redesign-design.md`; retained as a historical record
 - Owner and author: @YodHeVauHe
 - Related: PR #36 (`issue-35-cma-validation`, defines slides 01-17), PR #29 and PR #30 (the four Tally surveys, issue #2)
 - Supersedes for new responses: the "raw answers stay in Tally" decision in `docs/superpowers/specs/2026-11-20-phase0-survey-instrument-design.md` (branch `issue-2-phase0-survey-design`)
@@ -29,7 +29,7 @@ Tally cannot be the store: its API can list, read and delete submissions but has
 - **Thank you.** After a successful save the form is replaced by a confirmation carrying the closing text in section "Changes to the Tally content".
 - **One link per group.** `/research?audience=<key>` opens with that form already selected. Keys: `founders`, `investors`, `counsel`, `partners`. An unknown value shows the cards.
 - **Our UI.** The deck's palette and square-cornered cards throughout, with custom controls for text, multi-line text, single choice, tick-boxes (choose any), a 1-to-5 scale, email and phone.
-- **Navigation pause.** Inside the form panel, scrolling and swiping scroll the form instead of changing slides, and key presses inside the panel (including on its buttons) do not change slides. Text inside the panel can be selected.
+- **Navigation pause.** The form panel is bounded to the slide viewport and owns vertical overflow. Scrolling and swiping inside it move the form instead of the deck; the deck's gesture handlers ignore the marked panel without stopping browser scroll events. Key presses inside the panel do not change slides. Text inside the panel can be selected.
 
 ## How it is built
 
@@ -56,7 +56,7 @@ Tally cannot be the store: its API can list, read and delete submissions but has
   - the request body is at most 64 KB
   - the consent answer is present, otherwise the submission is rejected
 - **Length limits.** Long-text answers 4,000 characters; short answers and the respondent code 200 characters; phone 40 characters.
-- **Spam.** The form includes a hidden field that people cannot see. A submission with that field filled is dropped; the endpoint still answers success so that simple bots do not retry.
+- **Spam.** The form includes a hidden field that people cannot see. A submission with that field filled is dropped; the endpoint still answers success so that simple bots do not retry. For valid submissions, the server rate-limits each Vercel client IP to 10 submissions per 15-minute window. Only an HMAC-SHA256 of the IP is stored in a separate RLS-protected table, and inactive keys are removed after one day.
 - **Table.** `research_submissions` holds one row per submission:
 
   | Column | Type | Notes |
@@ -70,16 +70,17 @@ Tally cannot be the store: its API can list, read and delete submissions but has
   | `created_at` | timestamptz | Set by the database |
 
 - **One write.** Anonymous answers and contact details are written in the same row in one insert, so they can never be split or half-saved. Contact details sit in their own column: anonymous summaries can be drawn from `answers` alone, and contact details can be deleted later with one statement.
+- **Rate-limit state.** `research_submission_rate_limits` stores one short-lived keyed IP hash and rolling-window count per address. A `SECURITY INVOKER` RPC is executable only by `service_role`; it atomically increments the count and prunes inactive rows.
 - **Access.** Row-level security is enabled on the table and no access policies are created, so the table cannot be reached with public keys. Only the server endpoint writes to it, using the project's secret key.
 - **Configuration.** Two environment variables on the Vercel project, read only on the server: `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. Neither carries a `NEXT_PUBLIC_` prefix, so neither reaches the browser.
-- **Failed save.** The form stays filled in and shows a "not sent, retry" message. The endpoint reports an invalid submission as 400 and an unavailable store as 503, without internal details.
+- **Failed save.** The form stays filled in and shows a "not sent, retry" message. The endpoint reports invalid submissions as 400, rate-limited submissions as 429, and an unavailable store as 503, without internal details.
 
 ## Changes to the Tally content
 
 - **Carried over word for word:** every question, option, section heading, introduction and disclaimer (listed in the appendix).
 - **Change 1, the closing line.** "Your responses stay in Tally and will be summarised anonymously for this market research" would no longer be true. The thank-you reads: "Thank you. Your responses are stored securely and will be summarised anonymously for this market research."
 - **Change 2, consent.** The visitor must tick "I consent" before the submit button becomes active. Tally's settings did not show whether the box was required there. Every other question stays optional, as in Tally.
-- **Unchanged.** The respondent chooses a code instead of a name, and follow-up permission is asked before the optional contact fields, as in the Tally forms.
+- **Unchanged.** The respondent chooses a code instead of a name, and follow-up permission is asked before the optional contact fields, as in the Tally forms. Selecting follow-up does not prefill the optional phone field.
 
 ## The Tally forms
 

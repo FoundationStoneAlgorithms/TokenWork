@@ -1,6 +1,6 @@
 # Pitch deck research form redesign
 
-- Status: proposed design; awaiting owner review
+- Status: approved by owner in chat on 2026-12-13
 - Owner: @YodHeVauHe
 - Related: PR #38, issue #2 (reference only; this PR must not close Phase 0)
 - Supersedes the visitor experience, form-content, and navigation details in `docs/superpowers/specs/2026-12-13-pitch-deck-research-forms-design.md`.
@@ -51,7 +51,7 @@ Collect:
 
 - Required sector and Uganda operating region.
 - Required approximate financing need using proposed UGX bands: below 100 million; 100 to below 500 million; 500 million to below 1 billion; 1 to below 5 billion; 5 billion or more; not sure; prefer not to say.
-- Required expected timing band for the financing need.
+- Optional expected timing band for the financing need.
 - Optional use-of-funds categories, most recent financing route and outcome, key barrier, records currently available, and readiness/timing for a pilot.
 - One optional prompt for a concrete recent financing experience.
 
@@ -117,7 +117,9 @@ Collect:
 - A browser pass confirms mouse-wheel and touch vertical scrolling move the research slide content, do not change the active slide, and can reach the final question and submit action at desktop and phone widths.
 - Each audience form shows the intended required and optional fields, proposed answer ranges, and optional contact behavior.
 - Browser pass confirms selecting follow-up does not inject a partial phone number, and submitting without a phone remains possible.
+- New source captions on slides 02, 03, 04, 10, and 14 link to the exact public sources and open safely in a new tab.
 - Unit and API tests cover required fields, answer options, amount/timing bands, invalid input, contact permission, junk text, rate-limit allowance/denial, and fail-closed storage errors.
 - `npm test`, `npm run typecheck`, `npm run lint`, and `npm run build` pass in `PitchDeck/`.
 - A real local API submission using the Supabase `tokenwork` project is confirmed in the table and deleted. Rate-limit test data is also removed after verification.
 - Check every linked source URL used by the pitch deck and verify the Vercel preview after the updated branch is deployed.
+- Update PR #38's issue relationship from `Closes #2` to `Refs #2`, reply to the review threads as YodHeVauHe, and request a new review; do not merge until required reviews and checks pass.
