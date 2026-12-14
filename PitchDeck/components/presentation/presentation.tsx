@@ -23,7 +23,7 @@ import { VerificationFlowBackground } from "./verification-flow-background";
 import { ProgressIndicator } from "./progress-indicator";
 import { SlideNavigation } from "./slide-navigation";
 import { KeyboardHelp } from "./keyboard-help";
-import { initialSlideIndex, isResearchInteraction, shouldScrollSlideContent, slidePath } from "@/lib/research/navigation";
+import { initialSlideIndex, isResearchInteraction, shouldKeepWheelInSlide, slidePath } from "@/lib/research/navigation";
 
 export type SlideMeta = {
   id: string;
@@ -178,7 +178,7 @@ export function Presentation({ slides }: { slides: SlideMeta[] }) {
 
   useEffect(() => {
     const onWheel = (e: WheelEvent) => {
-      if (shouldScrollSlideContent(e.target, e.deltaX, e.deltaY)) {
+      if (shouldKeepWheelInSlide(e.target, e.deltaX, e.deltaY)) {
         wheelAccRef.current = 0;
         return;
       }

@@ -54,3 +54,14 @@ export function shouldScrollSlideContent(target: unknown, deltaX: number, deltaY
     ? scrollTop + clientHeight < scrollHeight
     : deltaY < 0 && scrollTop > 0;
 }
+
+export function shouldKeepWheelInSlide(
+  target: unknown,
+  deltaX: number,
+  deltaY: number,
+): boolean {
+  return (
+    isResearchInteraction(target) ||
+    shouldScrollSlideContent(target, deltaX, deltaY)
+  );
+}

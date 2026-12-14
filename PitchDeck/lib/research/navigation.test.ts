@@ -8,6 +8,15 @@ const shouldScrollSlideContent = (
     shouldScrollSlideContent: (target: unknown, deltaX: number, deltaY: number) => boolean;
   }
 ).shouldScrollSlideContent;
+const shouldKeepWheelInSlide = (
+  navigation as typeof navigation & {
+    shouldKeepWheelInSlide: (
+      target: unknown,
+      deltaX: number,
+      deltaY: number,
+    ) => boolean;
+  }
+).shouldKeepWheelInSlide;
 
 const ids = ["cover", "closing", "research"];
 test("resolves research and existing named, numeric, and legacy links", () => {
@@ -53,4 +62,37 @@ test("keeps vertical wheel gestures in slide content while it can scroll", () =>
       ? { scrollTop: 0, scrollHeight: 300, clientHeight: 100 }
       : null,
   }, 0, -50), false);
+});
+
+test("keeps research wheel gestures in the slide at both boundaries", () => {
+  assert.equal(typeof shouldKeepWheelInSlide, "function");
+
+  for (const [scrollTop, deltaY] of [
+    [0, -50],
+    [200, 50],
+  ] as const) {
+    const scrollArea = { scrollTop, scrollHeight: 300, clientHeight: 100 };
+    const target = {
+      closest: (selector: string) => {
+        if (selector === "[data-research-interaction]") return {};
+        if (selector === "[data-slide-content]") return scrollArea;
+        return null;
+      },
+    };
+
+    assert.equal(shouldKeepWheelInSlide(target, 0, deltaY), true);
+  }
+});
+
+test("keeps only in-range ordinary slide gestures away from deck navigation", () => {
+  assert.equal(typeof shouldKeepWheelInSlide, "function");
+
+  const scrollArea = { scrollTop: 0, scrollHeight: 300, clientHeight: 100 };
+  const target = {
+    closest: (selector: string) =>
+      selector === "[data-slide-content]" ? scrollArea : null,
+  };
+
+  assert.equal(shouldKeepWheelInSlide(target, 0, 50), true);
+  assert.equal(shouldKeepWheelInSlide(target, 0, -50), false);
 });
