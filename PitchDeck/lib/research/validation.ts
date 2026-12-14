@@ -83,6 +83,12 @@ export function validateSubmission(input: unknown): ValidationResult {
   if (!Array.isArray(answers.consent) || !answers.consent.includes("I consent")) {
     errors.consent = "Please select I consent to participate.";
   }
+  for (const question of form.questions) {
+    if (!question.required || question.id === "consent") continue;
+    if (answers[question.id] === undefined && errors[question.id] === undefined) {
+      errors[question.id] = "Please answer this question.";
+    }
+  }
   if (Object.keys(contact).length && answers.follow_up !== "Yes") {
     errors.follow_up = "Please allow follow-up before adding contact details.";
   }

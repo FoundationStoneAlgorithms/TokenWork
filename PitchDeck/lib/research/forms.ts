@@ -2,12 +2,20 @@ export type Audience = "founders" | "investors" | "counsel" | "partners";
 export type Answer = string | string[] | number;
 export type Answers = Record<string, Answer>;
 
-type QuestionBase = { id: string; section: string; label: string };
+type QuestionBase = {
+  id: string;
+  section: string;
+  label: string;
+  required: boolean;
+  helpText?: string;
+};
+
 export type Question = QuestionBase & (
   | { type: "text" | "long-text" | "email" | "phone"; maxLength: number }
   | { type: "choice" | "checkboxes"; options: readonly string[] }
   | { type: "scale"; minLabel: string; maxLabel: string }
 );
+
 export type ResearchForm = {
   key: Audience;
   title: string;
@@ -16,95 +24,406 @@ export type ResearchForm = {
   questions: readonly Question[];
 };
 
-export const surveyTitle = "TokenWork Uganda Market Research — SME, Investor & Partner Discovery";
+export const instrumentVersion = 2;
+export const surveyTitle = "TokenWork Uganda Market Research";
+export const estimatedCompletionTime = "About 5–7 minutes";
 export const introduction = [
-  "TokenWork is conducting independent exploratory research to understand business financing needs, investor preferences, and institutional considerations. This survey is for neutral market research only and is not a securities offer, investment solicitation, or fundraising initiative.",
-  "Participation is entirely voluntary. No investment offer, fundraising offer, or commitment is being made through this survey.",
-  "Please do not submit any confidential documents, bank details, national ID numbers, passwords, or other sensitive personal information. Contact details (name, email, phone) are completely optional and follow-up consent is collected separately at the end.",
-  "By proceeding, you consent to participate in this anonymous market research survey.",
+  "TokenWork is conducting voluntary, independent research about business financing, investor requirements, and institutional readiness in Uganda. This is not an investment offer or fundraising request.",
+  "Please do not share confidential documents, account details, national ID numbers, passwords, or other sensitive personal information. Contact details are optional and requested only if you choose follow-up.",
 ] as const;
 export const thankYou = "Thank you. Your responses are stored securely and will be summarised anonymously for this market research.";
 
 const about = "About you";
-const followUp = "Follow-up (optional)";
-const financing = "Your financing experience";
+const financing = "Your financing needs";
+const readiness = "Readiness and next steps";
 const investing = "Your investment criteria";
-const legal = "Regulatory analysis";
-const partnering = "Your potential role";
+const legal = "Legal and operating pathway";
+const partnering = "Your organisation";
+const followUp = "Optional follow-up";
 
-function text(id: string, section: string, label: string, long = false): Question {
-  return { id, section, label, type: long ? "long-text" : "text", maxLength: long ? 4000 : 200 };
+function questionBase(
+  id: string,
+  section: string,
+  label: string,
+  required = false,
+  helpText?: string,
+): QuestionBase {
+  return { id, section, label, required, ...(helpText ? { helpText } : {}) };
 }
 
-function sharedQuestions(profile: string): Question[] {
+function text(
+  id: string,
+  section: string,
+  label: string,
+  long = false,
+  required = false,
+  helpText?: string,
+): Question {
+  return {
+    ...questionBase(id, section, label, required, helpText),
+    type: long ? "long-text" : "text",
+    maxLength: long ? 4000 : 200,
+  };
+}
+
+function choice(
+  id: string,
+  section: string,
+  label: string,
+  options: readonly string[],
+  required = false,
+  helpText?: string,
+): Question {
+  return {
+    ...questionBase(id, section, label, required, helpText),
+    type: "choice",
+    options,
+  };
+}
+
+function checkboxes(
+  id: string,
+  section: string,
+  label: string,
+  options: readonly string[],
+  required = false,
+  helpText?: string,
+): Question {
+  return {
+    ...questionBase(id, section, label, required, helpText),
+    type: "checkboxes",
+    options,
+  };
+}
+
+function scale(
+  id: string,
+  section: string,
+  label: string,
+  minLabel: string,
+  maxLabel: string,
+  helpText?: string,
+): Question {
+  return {
+    ...questionBase(id, section, label, false, helpText),
+    type: "scale",
+    minLabel,
+    maxLabel,
+  };
+}
+
+function sharedQuestions(): Question[] {
   return [
-    { id: "consent", section: about, label: "I consent to participate in this anonymous market research survey.", type: "checkboxes", options: ["I consent"] },
-    text("respondent_code", about, "What code should we use to identify your responses? Choose any short code — do not use your name."),
-    text("profile", about, profile),
-    { id: "quote_allowed", section: about, label: "May we quote your answers anonymously in the research summary?", type: "choice", options: ["Yes", "No"] },
+    checkboxes(
+      "consent",
+      about,
+      "I consent to participate in this anonymous market research survey.",
+      ["I consent"],
+      true,
+    ),
+    text(
+      "respondent_code",
+      about,
+      "What short code should we use to identify your responses? Do not use your name.",
+    ),
+    choice(
+      "quote_allowed",
+      about,
+      "May we quote your answers anonymously in the research summary?",
+      ["Yes", "No"],
+    ),
   ];
 }
 
 const contactQuestions: Question[] = [
-  { id: "follow_up", section: followUp, label: "May we contact you for a follow-up?", type: "choice", options: ["Yes", "No"] },
+  choice("follow_up", followUp, "May we contact you for a follow-up?", ["Yes", "No"]),
   text("name", followUp, "Name"),
-  { id: "email", section: followUp, label: "Email", type: "email", maxLength: 200 },
-  { id: "phone", section: followUp, label: "Phone number", type: "phone", maxLength: 40 },
+  { ...questionBase("email", followUp, "Email"), type: "email", maxLength: 200 },
+  { ...questionBase("phone", followUp, "Phone number"), type: "phone", maxLength: 40 },
 ];
+
+const financingNeedBands = [
+  "Below UGX 100m",
+  "UGX 100m to under 500m",
+  "UGX 500m to under 1b",
+  "UGX 1b to under 5b",
+  "UGX 5b or more",
+  "Not sure",
+  "Prefer not to say",
+] as const;
+
+const investorTicketBands = [
+  "Below UGX 5m",
+  "UGX 5m to under 25m",
+  "UGX 25m to under 100m",
+  "UGX 100m to under 500m",
+  "UGX 500m to under 1b",
+  "UGX 1b or more",
+  "Prefer not to say",
+] as const;
+
+const financingTimingBands = [
+  "Within 3 months",
+  "3 to under 6 months",
+  "6 to under 12 months",
+  "12 to under 24 months",
+  "24 months or more",
+  "Not sure",
+] as const;
+
+const instrumentFeasibilityOptions = [
+  "Likely within the current framework",
+  "Likely needs a different or additional approval",
+  "Depends on the exact structure",
+  "Not enough information",
+  "Outside my practice",
+] as const;
 
 export const forms: readonly ResearchForm[] = [
   {
-    key: "founders", title: "Founder or Issuer",
-    heading: "Who this survey is for: Founders and Issuers",
-    introduction: "You are receiving this survey because of your experience as a founder or issuer seeking finance in Uganda.",
+    key: "founders",
+    title: "Founder or Issuer",
+    heading: "Founder or Issuer",
+    introduction: "For founders and issuers who have sought or expect to seek business finance in Uganda.",
     questions: [
-      ...sharedQuestions("What sector are you in, and where are you based?"),
-      text("capital_attempt", financing, "Tell us about your most recent attempt to raise capital — the amount, timeline, outcome, and the main blocker.", true),
-      text("financing_options", financing, "Which financing options did you consider, and why were they accepted or rejected?", true),
-      text("requested_documents", financing, "What documents, verification, or reporting did investors or institutions request?", true),
-      text("workflow_trust", financing, "What would make a digital issuance workflow trustworthy enough for you to use?", true),
-      { id: "records", section: financing, label: "Which of these records do you already have?", type: "checkboxes", options: ["business registration", "ownership evidence", "12-month bank statement", "6-month mobile-money statement", "GPS/LC1 location", "none of these"] },
-      { id: "willingness", section: financing, label: "How willing would you be to test a simulated issuance workflow?", type: "scale", minLabel: "Not willing", maxLabel: "Very willing" },
-      text("feedback_timing", financing, "When could you give feedback?"),
+      ...sharedQuestions(),
+      choice("sector", about, "Which sector best describes your business?", [
+        "Agriculture and agro-processing",
+        "Trade/wholesale/distribution",
+        "Manufacturing",
+        "ICT/STEM",
+        "Professional services",
+        "Other",
+      ], true),
+      choice("operating_region", about, "Where does your business mainly operate?", [
+        "Kampala",
+        "Central (excluding Kampala)",
+        "Eastern",
+        "Northern",
+        "Western",
+        "Outside Uganda",
+      ], true),
+      choice(
+        "financing_need_band",
+        financing,
+        "Approximately how much capital would your business seek?",
+        financingNeedBands,
+        true,
+        "Choose a range rather than entering an exact or confidential figure.",
+      ),
+      choice(
+        "financing_timing",
+        financing,
+        "When would you expect to need this capital?",
+        financingTimingBands,
+        false,
+        "A broad estimate is enough; choose Not sure if the timing is unclear.",
+      ),
+      checkboxes("use_of_funds", financing, "What would the capital mainly support?", [
+        "Working capital or inventory",
+        "Equipment or productive assets",
+        "Fulfilling a confirmed order",
+        "Hiring or skills",
+        "Business expansion",
+        "Refinancing",
+        "Other",
+      ]),
+      checkboxes("financing_routes", financing, "Which financing routes have you tried or seriously considered?", [
+        "Bank loan",
+        "SACCO or microfinance",
+        "Family or friends",
+        "Grant",
+        "Investor or equity finance",
+        "Trade or supplier finance",
+        "Other",
+        "None yet",
+      ]),
+      checkboxes("records", financing, "Which business records could you currently provide to a potential partner?", [
+        "Business registration",
+        "Ownership evidence",
+        "12-month bank statement",
+        "6-month mobile-money statement",
+        "GPS or LC1 location evidence",
+        "None of these",
+      ]),
+      scale(
+        "pilot_readiness",
+        readiness,
+        "How ready would you be to review a simulated issuance workflow?",
+        "Not ready",
+        "Ready now",
+      ),
+      text(
+        "capital_attempt",
+        readiness,
+        "Thinking of your most recent financing attempt, what happened and what was the main obstacle?",
+        true,
+      ),
       ...contactQuestions,
     ],
   },
   {
-    key: "investors", title: "Investor",
-    heading: "Who this survey is for: Investors",
-    introduction: "You are receiving this survey because of your perspective as an investor considering opportunities in Uganda.",
+    key: "investors",
+    title: "Investor",
+    heading: "Investor",
+    introduction: "For investors who assess or participate in business investment opportunities in Uganda.",
     questions: [
-      ...sharedQuestions("What type of investor are you, and where are you based?"),
-      text("investor_evidence", investing, "As an investor, what evidence, rights and exit terms would you require?", true),
-      text("investor_eligibility", investing, "How do you view simulated investor eligibility for this kind of issuance?", true),
-      { id: "willingness", section: investing, label: "How willing would you be to review and subscribe in a simulation?", type: "scale", minLabel: "Not willing", maxLabel: "Very willing" },
+      ...sharedQuestions(),
+      choice("investor_type", about, "Which category best describes you?", [
+        "Individual",
+        "Family office",
+        "Institutional investor/fund",
+        "Diaspora",
+        "Angel/early-stage",
+        "Other",
+      ], true),
+      choice(
+        "ticket_band",
+        investing,
+        "What is your typical investment ticket range?",
+        investorTicketBands,
+        true,
+        "Choose a broad range; no exact commitment or offer is being requested.",
+      ),
+      choice("investment_horizon", investing, "What investment horizon do you generally consider?", [
+        "Under 1 year",
+        "1 to under 3 years",
+        "3 to under 5 years",
+        "5 years or more",
+        "Not sure",
+      ], true),
+      checkboxes("instrument_interest", investing, "Which types of opportunities would you consider reviewing?", [
+        "Business equity",
+        "Asset-backed investment",
+        "Business debt",
+        "Revenue sharing",
+        "Not sure",
+      ]),
+      checkboxes("evidence_required", investing, "Which evidence or protections matter most before considering an opportunity?", [
+        "Verified business and ownership records",
+        "Financial performance and cash flow",
+        "Independent due diligence",
+        "Clear investor rights and governance",
+        "Reporting after investment",
+        "Defined exit or transfer terms",
+      ]),
+      scale("simulation_willingness", investing, "How willing would you be to review a simulated offering?", "Not willing", "Very willing"),
+      text(
+        "investor_evidence",
+        investing,
+        "What is the most important evidence, right, or exit condition you would need?",
+        true,
+      ),
       ...contactQuestions,
     ],
   },
   {
-    key: "counsel", title: "Legal Counsel",
-    heading: "Who this survey is for: Qualified Legal Counsel",
-    introduction: "You are receiving this survey because of your legal or regulatory expertise in Uganda.",
+    key: "counsel",
+    title: "Legal Counsel",
+    heading: "Qualified Legal Counsel",
+    introduction: "For qualified counsel with experience relevant to Uganda company, securities, payments, or financial law.",
     questions: [
-      ...sharedQuestions("What is your jurisdiction and area of practice?"),
-      text("instrument_classification", legal, "How would each proposed instrument — tokenized equity, an asset-backed token, and a stablecoin payment — be classified under current Ugandan law?", true),
-      text("permitted_entities", legal, "Which entities may act as issuer, platform operator, placement agent, broker, custodian, and payment provider?", true),
-      text("legal_register", legal, "Which legal register and company-law process govern tokenized equity, and is an SPV required for any asset-backed structure?", true),
-      text("distribution_restrictions", legal, "What marketing and distribution restrictions apply to each investor class?", true),
-      text("payment_permissions", legal, "What payment, FX and stablecoin permissions and providers are available?", true),
-      text("investor_protections", legal, "What tax treatment, reporting obligations, consents, disclosures, and investor protections apply?", true),
-      text("structure_viability", legal, "Is the proposed first issuance structure viable as described? If not, what would need to change?", true),
+      ...sharedQuestions(),
+      choice("jurisdiction", about, "Which jurisdiction do you primarily advise in?", [
+        "Uganda",
+        "East African Community",
+        "Other",
+      ], true),
+      choice("practice_area", about, "Which practice area is most relevant to your response?", [
+        "Capital markets and securities",
+        "Corporate/company law",
+        "Banking/payments",
+        "Tax",
+        "Other",
+      ], true),
+      choice("equity_feasibility", legal, "At a high level, how feasible is a Uganda-first SME equity issue through licensed partners?", [
+        "Viable as described",
+        "Viable with changes",
+        "Not viable as described",
+        "Insufficient information",
+        "Outside my practice",
+      ], true, "This is exploratory research, not a request for a legal opinion."),
+      choice("equity_classification", legal, "How would you initially assess the proposed equity use case?", instrumentFeasibilityOptions),
+      choice("asset_backed_classification", legal, "How would you initially assess the proposed asset-backed use case?", instrumentFeasibilityOptions),
+      choice("payment_classification", legal, "How would you initially assess a stablecoin payment use case?", instrumentFeasibilityOptions),
+      checkboxes("licensed_roles", legal, "Which roles may require a licensed or approved entity?", [
+        "Issuer",
+        "Platform operator",
+        "Placement agent or broker",
+        "Custodian or central securities depository",
+        "Payment provider",
+        "Other",
+        "Unsure",
+      ]),
+      checkboxes("approval_gates", legal, "Which approvals or processes could gate a first issuance?", [
+        "CMA offer approval or registration",
+        "Issuer company approvals",
+        "Licensed intermediary",
+        "Central securities depository or register",
+        "Investor eligibility and distribution limits",
+        "Payment, foreign-exchange, or AML controls",
+        "Tax or disclosure obligations",
+        "Unsure",
+      ]),
+      text("legal_gates", legal, "What single legal or operating change would most affect the first structure?", true),
       ...contactQuestions,
     ],
   },
   {
-    key: "partners", title: "Institution or Partner",
-    heading: "Who this survey is for: Institutions and Professional Partners",
-    introduction: "You are receiving this survey because of your role in a financial institution or professional practice in Uganda.",
+    key: "partners",
+    title: "Institution or Partner",
+    heading: "Institution or Professional Partner",
+    introduction: "For financial institutions and professional practices considering a role in Uganda business financing.",
     questions: [
-      ...sharedQuestions("What type of institution or practice are you, and where are you based?"),
-      { id: "roles", section: partnering, label: "Which roles could your organisation perform?", type: "checkboxes", options: ["issuer", "platform operator", "placement agent", "custodian", "payment provider", "none of these"] },
-      text("licensing_constraints", partnering, "What licensing or other constraints apply?", true),
+      ...sharedQuestions(),
+      choice("organization_type", partnering, "Which category best describes your organization?", [
+        "Financial institution",
+        "Investment firm/fund",
+        "Legal/accounting/professional practice",
+        "Custodian/CSD",
+        "Payment provider/fintech",
+        "Public body",
+        "Other",
+      ], true),
+      checkboxes("roles", partnering, "Which roles could your organization perform?", [
+        "issuer",
+        "platform operator",
+        "placement agent",
+        "custodian",
+        "payment provider",
+        "none of these",
+      ], true),
+      choice(
+        "authorization_status",
+        partnering,
+        "What is the current status of the relevant license or authorization?",
+        [
+          "Currently authorized",
+          "Authorization may be needed",
+          "Not applicable",
+          "Unsure",
+        ],
+        true,
+        "Answer for the organization expected to perform the role.",
+      ),
+      checkboxes("service_capabilities", partnering, "Which services could your organization support?", [
+        "Issuer onboarding or verification",
+        "Offer structuring",
+        "Placement or distribution",
+        "Custody or ownership records",
+        "Payments or settlement",
+        "Due diligence",
+        "Other",
+      ]),
+      choice(
+        "pilot_timing",
+        readiness,
+        "When could your organization consider a controlled pilot?",
+        financingTimingBands,
+        false,
+        "Choose the earliest realistic window, or Not sure.",
+      ),
+      text("licensing_constraints", partnering, "What is the main licensing, operating, or integration prerequisite?", true),
       ...contactQuestions,
     ],
   },

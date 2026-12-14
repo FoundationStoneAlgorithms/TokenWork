@@ -13,7 +13,16 @@ afterEach(() => {
   else process.env.SUPABASE_SECRET_KEY = originalKey;
 });
 
-const valid = { audience: "founders", answers: { consent: ["I consent"] }, website: "" };
+const valid = {
+  audience: "founders",
+  answers: {
+    consent: ["I consent"],
+    sector: "Agriculture and agro-processing",
+    operating_region: "Eastern",
+    financing_need_band: "UGX 100m to under 500m",
+  },
+  website: "",
+};
 function request(body: unknown = valid) {
   return new Request("http://localhost/api/research", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
@@ -29,7 +38,7 @@ test("rejects invalid input without contacting the store", async () => {
   globalThis.fetch = async () => { calls++; return new Response(null, { status: 201 }); };
   for (const input of [{}, { ...valid, answers: {} },
     { ...valid, answers: { ...valid.answers, unexpected: "value" } },
-    { ...valid, answers: { ...valid.answers, willingness: 6 } }]) {
+    { ...valid, answers: { ...valid.answers, pilot_readiness: 6 } }]) {
     assert.equal((await POST(request(input))).status, 400);
   }
   assert.equal(calls, 0);
@@ -96,7 +105,7 @@ test("inserts one row with separate contact data using the server secret", async
   assert.ok(init.signal instanceof AbortSignal);
   assert.deepEqual(JSON.parse(String(init.body)), {
     audience: "founders", respondent_code: "", quote_allowed: false,
-    answers: { consent: ["I consent"], follow_up: "Yes" },
+    answers: { ...valid.answers, follow_up: "Yes" },
     contact: { email: "synthetic@example.org" },
   });
 });
