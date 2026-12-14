@@ -17,7 +17,7 @@ function QuestionField({ question, value, error, onChange }: { question: Questio
   const questionLabel = (
     <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
       <span>{question.label}</span>
-      <span className={`font-mono text-[9px] tracking-[0.16em] uppercase ${question.required ? "text-gold-bright" : "text-fog"}`}>
+      <span className={`font-mono text-[9px] tracking-[0.16em] uppercase ${question.required ? "text-[#d2767d]" : "text-fog"}`}>
         {question.required ? "Required" : "Optional"}
       </span>
     </span>
