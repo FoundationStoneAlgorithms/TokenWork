@@ -1,7 +1,15 @@
-import { getForm, type Answer, type Answers, type Audience, type Question } from "./forms.ts";
+import {
+  getForm,
+  instrumentVersion,
+  type Answer,
+  type Answers,
+  type Audience,
+  type Question,
+} from "./forms.ts";
 
 export type SubmissionRow = {
   audience: Audience;
+  instrument_version: typeof instrumentVersion;
   respondent_code: string;
   quote_allowed: boolean;
   answers: Answers;
@@ -97,6 +105,7 @@ export function validateSubmission(input: unknown): ValidationResult {
     status: "valid",
     row: {
       audience: form.key,
+      instrument_version: instrumentVersion,
       respondent_code: typeof answers.respondent_code === "string" ? answers.respondent_code : "",
       quote_allowed: answers.quote_allowed === "Yes",
       answers,

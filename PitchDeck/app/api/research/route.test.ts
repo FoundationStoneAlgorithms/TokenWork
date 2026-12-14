@@ -5,12 +5,15 @@ import { POST } from "./route.ts";
 const originalFetch = globalThis.fetch;
 const originalUrl = process.env.SUPABASE_URL;
 const originalKey = process.env.SUPABASE_SECRET_KEY;
+const originalNodeEnv = process.env.NODE_ENV;
 afterEach(() => {
   globalThis.fetch = originalFetch;
   if (originalUrl === undefined) delete process.env.SUPABASE_URL;
   else process.env.SUPABASE_URL = originalUrl;
   if (originalKey === undefined) delete process.env.SUPABASE_SECRET_KEY;
   else process.env.SUPABASE_SECRET_KEY = originalKey;
+  if (originalNodeEnv === undefined) Reflect.deleteProperty(process.env, "NODE_ENV");
+  else Reflect.set(process.env, "NODE_ENV", originalNodeEnv);
 });
 
 const valid = {
@@ -23,9 +26,14 @@ const valid = {
   },
   website: "",
 };
-function request(body: unknown = valid) {
+function request(
+  body: unknown = valid,
+  headers: HeadersInit = { "Content-Type": "application/json", "x-real-ip": "203.0.113.10" },
+) {
   return new Request("http://localhost/api/research", {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
   });
 }
 function configure() {
@@ -38,7 +46,8 @@ test("rejects invalid input without contacting the store", async () => {
   globalThis.fetch = async () => { calls++; return new Response(null, { status: 201 }); };
   for (const input of [{}, { ...valid, answers: {} },
     { ...valid, answers: { ...valid.answers, unexpected: "value" } },
-    { ...valid, answers: { ...valid.answers, pilot_readiness: 6 } }]) {
+    { ...valid, answers: { ...valid.answers, pilot_readiness: 6 } },
+    { ...valid, instrument_version: 1 }]) {
     assert.equal((await POST(request(input))).status, 400);
   }
   assert.equal(calls, 0);
@@ -86,6 +95,9 @@ test("inserts one row with separate contact data using the server secret", async
   const writes: { url: string; init: RequestInit | undefined }[] = [];
   globalThis.fetch = async (url, init) => {
     writes.push({ url: String(url), init });
+    if (String(url).endsWith("/rpc/check_research_submission_rate_limit")) {
+      return Response.json(true);
+    }
     return new Response(null, { status: 201 });
   };
   const response = await POST(request({ ...valid, answers: {
@@ -93,9 +105,15 @@ test("inserts one row with separate contact data using the server secret", async
   } }));
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { ok: true });
-  assert.equal(writes.length, 1);
-  assert.equal(writes[0].url, "https://research.example.test/rest/v1/research_submissions");
-  const init = writes[0].init!;
+  assert.equal(writes.length, 2);
+  assert.equal(writes[0].url, "https://research.example.test/rest/v1/rpc/check_research_submission_rate_limit");
+  const rateLimitRequest = writes[0].init!;
+  assert.equal(rateLimitRequest.method, "POST");
+  const rateLimitBody = JSON.parse(String(rateLimitRequest.body));
+  assert.match(rateLimitBody.p_ip_hash, /^[a-f0-9]{64}$/);
+  assert.equal(JSON.stringify(rateLimitBody).includes("203.0.113.10"), false);
+  assert.equal(writes[1].url, "https://research.example.test/rest/v1/research_submissions");
+  const init = writes[1].init!;
   assert.equal(init.method, "POST");
   const headers = new Headers(init.headers);
   assert.equal(headers.get("apikey"), "sb_secret_synthetic_test_key");
@@ -104,10 +122,48 @@ test("inserts one row with separate contact data using the server secret", async
   assert.equal(init.redirect, "error");
   assert.ok(init.signal instanceof AbortSignal);
   assert.deepEqual(JSON.parse(String(init.body)), {
+    instrument_version: 2,
     audience: "founders", respondent_code: "", quote_allowed: false,
     answers: { ...valid.answers, follow_up: "Yes" },
     contact: { email: "synthetic@example.org" },
   });
+});
+
+test("fails closed without a valid trusted IP in production", async () => {
+  configure();
+  Reflect.set(process.env, "NODE_ENV", "production");
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls++;
+    return Response.json(true);
+  };
+
+  for (const headers of [
+    new Headers({ "Content-Type": "application/json", "x-forwarded-for": "203.0.113.99" }),
+    new Headers({
+      "Content-Type": "application/json",
+      "x-real-ip": "not-an-ip",
+      "x-forwarded-for": "203.0.113.99",
+    }),
+  ]) {
+    const response = await POST(request(valid, headers));
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), { error: "Not sent. Please try again." });
+  }
+  assert.equal(calls, 0);
+});
+
+test("rejects submissions above the server-side rate limit without inserting them", async () => {
+  configure();
+  const writes: string[] = [];
+  globalThis.fetch = async (url) => {
+    writes.push(String(url));
+    return Response.json(false);
+  };
+  const response = await POST(request());
+  assert.equal(response.status, 429);
+  assert.deepEqual(await response.json(), { error: "Too many submissions. Please try again later." });
+  assert.deepEqual(writes, ["https://research.example.test/rest/v1/rpc/check_research_submission_rate_limit"]);
 });
 
 test("missing configuration fails closed without making a network request", async () => {
