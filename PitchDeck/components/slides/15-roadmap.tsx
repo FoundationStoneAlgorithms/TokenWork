@@ -47,7 +47,7 @@ export default function RoadmapSlide() {
   return (
     <Slide ariaLabel="Roadmap — phases 0 to 5">
       <Reveal>
-        <SectionLabel index="14" title="Roadmap" />
+        <SectionLabel index="15" title="Roadmap" />
       </Reveal>
 
       <Reveal delay={100}>

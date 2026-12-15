@@ -20,7 +20,7 @@ export default function HowItWorksSlide() {
     <Slide ariaLabel="How it works — the capital formation flow">
       <Reveal>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <SectionLabel index="06" title="How It Works" />
+          <SectionLabel index="07" title="How It Works" />
           <Badge variant="gold">MVP · Simulated flow on Solana Devnet</Badge>
         </div>
       </Reveal>

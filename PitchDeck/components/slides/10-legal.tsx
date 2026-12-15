@@ -4,6 +4,7 @@ import { FileText, Gavel, ShieldCheck, Users } from "lucide-react";
 import { Slide } from "@/components/presentation/slide";
 import { SectionLabel } from "@/components/presentation/section-label";
 import { Reveal } from "@/components/presentation/reveal";
+import { SourceLink } from "@/components/presentation/source-link";
 import { Badge } from "@/components/ui/badge";
 
 const FRAMEWORK = [
@@ -11,10 +12,34 @@ const FRAMEWORK = [
     icon: Gavel,
     title: "Regulatory framework",
     items: [
-      "CMA (Offer of Securities) Regulations 2025",
-      "CMA (Licensing and Approval) Regulations 2025",
-      "CMA (Conduct of Business) Regulations 2025",
-      "Securities Central Depositories Act (Cap. 60)",
+      {
+        label: "CMA (Offer of Securities) Regulations 2025",
+        href: "https://cmauganda.co.ug/wp-content/plugins/download-attachments/includes/download.php?id=Y9XcICWu9x793KBs0kDuNg,,",
+      },
+      {
+        label: "CMA (Licensing and Approval) Regulations 2025",
+        href: "https://cmauganda.co.ug/wp-content/plugins/download-attachments/includes/download.php?id=qwbi08pNmcU7NpJqN2F4Kw,,",
+      },
+      {
+        label: "CMA (Conduct of Business) Regulations 2025",
+        href: "https://cmauganda.co.ug/wp-content/plugins/download-attachments/includes/download.php?id=o18XUbqfA5DqtJroxzOeuQ,,",
+      },
+      {
+        label: "Securities Central Depositories Act (Cap. 60)",
+        href: "https://cmauganda.co.ug/wp-content/plugins/download-attachments/includes/download.php?id=KkU0Ky2Uo38o5ZbHJABuNA,,",
+      },
+      {
+        label: "GSS Bond Guidelines (2026 public exposure)",
+        href: "https://cmauganda.co.ug/wp-content/plugins/download-attachments/includes/download.php?id=3dW1360KJiqQqCXxIubLtQ,,",
+      },
+      {
+        label: "ESG Disclosure Guidelines (2026 public exposure)",
+        href: "https://cmauganda.co.ug/wp-content/plugins/download-attachments/includes/download.php?id=RoM5reUEq4Bog6WcIdtoaw,,",
+      },
+      {
+        label: "Civil Penalties Regulations (2026 public exposure)",
+        href: "https://cmauganda.co.ug/wp-content/plugins/download-attachments/includes/download.php?id=rkzY3LuqBE9R-QPh0IYmJA,,",
+      },
     ],
   },
   {
@@ -54,7 +79,7 @@ export default function LegalSlide() {
     <Slide ariaLabel="Legal and regulatory — Uganda-first framework">
       <Reveal>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <SectionLabel index="09" title="Legal & Regulatory" />
+          <SectionLabel index="10" title="Legal & Regulatory" />
           <Badge variant="outline">desk research · counsel pending</Badge>
         </div>
       </Reveal>
@@ -86,11 +111,8 @@ export default function LegalSlide() {
                 </h3>
                 <ul className="mt-3 flex flex-col gap-1.5">
                   {block.items.map((item) => (
-                    <li
-                      key={item}
-                      className="text-xs leading-relaxed text-fog"
-                    >
-                      · {item}
+                    <li key={typeof item === "string" ? item : item.label} className="text-xs leading-relaxed text-fog">
+                      · {typeof item === "string" ? item : <SourceLink href={item.href}>{item.label}</SourceLink>}
                     </li>
                   ))}
                 </ul>

@@ -33,7 +33,7 @@ export default function InsightSlide() {
   return (
     <Slide ariaLabel="The insight — rights before tokens">
       <Reveal>
-        <SectionLabel index="04" title="The Insight" />
+        <SectionLabel index="05" title="The Insight" />
       </Reveal>
 
       <Reveal delay={100}>

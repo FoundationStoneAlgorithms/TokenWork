@@ -23,6 +23,7 @@ import { VerificationFlowBackground } from "./verification-flow-background";
 import { ProgressIndicator } from "./progress-indicator";
 import { SlideNavigation } from "./slide-navigation";
 import { KeyboardHelp } from "./keyboard-help";
+import { initialSlideIndex, isResearchInteraction, shouldKeepWheelInSlide, slidePath } from "@/lib/research/navigation";
 
 export type SlideMeta = {
   id: string;
@@ -38,6 +39,7 @@ const CHROME_IDLE_MS = 2600;
 export function Presentation({ slides }: { slides: SlideMeta[] }) {
   const total = slides.length;
   const [current, setCurrent] = useState(0);
+  const [routeReady, setRouteReady] = useState(false);
   const [visited, setVisited] = useState<ReadonlySet<number>>(() => new Set([0]));
   const [helpOpen, setHelpOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -82,35 +84,22 @@ export function Presentation({ slides }: { slides: SlideMeta[] }) {
   );
 
   useEffect(() => {
-    const fromSeg = window.location.pathname
-      .split("/")
-      .filter(Boolean)
-      .pop()
-      ?.toLowerCase();
-    const legacy = window.location.hash.replace("#", "").toLowerCase();
-    const token = fromSeg && fromSeg.length > 1 ? fromSeg : legacy || null;
-    if (!token) return;
-
-    const byNum = token.match(/^(\d{1,2})$/);
-    let index = -1;
-    if (byNum) {
-      const n = parseInt(byNum[1], 10);
-      if (n >= 1 && n <= total) index = n - 1;
-    } else {
-      index = slides.findIndex((s) => s.id === token);
-    }
+    // Resolve the direct slide URL after hydration to keep server and client markup aligned.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (index >= 0) setCurrent(index);
+    setCurrent(initialSlideIndex(window.location.pathname, window.location.hash, slides.map((slide) => slide.id)));
+    setRouteReady(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const path = current === 0 ? "/" : `/${slides[current].id}`;
-    if (window.location.pathname !== path || window.location.hash !== "") {
+    if (!routeReady) return;
+    const id = slides[current].id;
+    const path = slidePath(id, window.location.search);
+    if (window.location.pathname + window.location.search !== path || window.location.hash !== "") {
       window.history.replaceState(null, "", path);
     }
-  }, [current, slides]);
+  }, [current, routeReady, slides]);
 
   const toggleFullscreen = useCallback(() => {
     if (document.fullscreenElement) {
@@ -137,6 +126,7 @@ export function Presentation({ slides }: { slides: SlideMeta[] }) {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const target = e.target instanceof HTMLElement ? e.target : null;
+      if (isResearchInteraction(target)) return;
       if (
         target?.closest("select, input, textarea, [contenteditable='true']") &&
         e.key !== "Escape"
@@ -188,6 +178,10 @@ export function Presentation({ slides }: { slides: SlideMeta[] }) {
 
   useEffect(() => {
     const onWheel = (e: WheelEvent) => {
+      if (shouldKeepWheelInSlide(e.target, e.deltaX, e.deltaY)) {
+        wheelAccRef.current = 0;
+        return;
+      }
       const now = Date.now();
       if (now < lockUntilRef.current) return;
       wheelAccRef.current += Math.abs(e.deltaY) + Math.abs(e.deltaX);
@@ -204,10 +198,18 @@ export function Presentation({ slides }: { slides: SlideMeta[] }) {
 
   useEffect(() => {
     const onStart = (e: TouchEvent) => {
+      if (isResearchInteraction(e.target)) {
+        touchXRef.current = null;
+        return;
+      }
       touchXRef.current = e.touches[0]?.clientX ?? null;
     };
     const onEnd = (e: TouchEvent) => {
       if (touchXRef.current === null) return;
+      if (isResearchInteraction(e.target)) {
+        touchXRef.current = null;
+        return;
+      }
       const dx = touchXRef.current - (e.changedTouches[0]?.clientX ?? 0);
       touchXRef.current = null;
       if (Math.abs(dx) < 40) return;

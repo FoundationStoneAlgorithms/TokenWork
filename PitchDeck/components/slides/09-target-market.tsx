@@ -32,7 +32,7 @@ export default function TargetMarketSlide() {
   return (
     <Slide ariaLabel="Target market — Uganda SME issuers">
       <Reveal>
-        <SectionLabel index="08" title="Target Market" />
+        <SectionLabel index="09" title="Target Market" />
       </Reveal>
 
       <Reveal delay={100}>

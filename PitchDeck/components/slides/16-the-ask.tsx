@@ -38,7 +38,7 @@ export default function TheAskSlide() {
     <Slide ariaLabel="The ask — seed investment">
       <Reveal>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <SectionLabel index="15" title="The Ask" />
+          <SectionLabel index="16" title="The Ask" />
           <Badge variant="outline">seed allocation · build · validate · prepare</Badge>
         </div>
       </Reveal>

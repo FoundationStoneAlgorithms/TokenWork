@@ -38,7 +38,7 @@ export default function AIAgentsSlide() {
     <Slide ariaLabel="AI agents — bounded, accountable, auditable">
       <Reveal>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <SectionLabel index="07" title="AI Agent Layer" />
+          <SectionLabel index="08" title="AI Agent Layer" />
           <Badge variant="outline">MVP · 3 bounded agents</Badge>
         </div>
       </Reveal>
