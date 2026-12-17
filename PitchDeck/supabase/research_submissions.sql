@@ -80,3 +80,14 @@ revoke all on function public.check_research_submission_rate_limit(text)
   from public, anon, authenticated;
 grant execute on function public.check_research_submission_rate_limit(text)
   to service_role;
+
+create extension if not exists pg_cron with schema pg_catalog;
+
+select cron.schedule(
+  'research-submission-rate-limit-cleanup',
+  '* * * * *',
+  $cleanup$
+    delete from public.research_submission_rate_limits
+    where last_seen_at < pg_catalog.statement_timestamp() - interval '1 day';
+  $cleanup$
+);
