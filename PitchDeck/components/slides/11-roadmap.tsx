@@ -46,7 +46,7 @@ const PHASES = [
 
 export default function RoadmapSlide() {
   return (
-    <Slide ariaLabel="Roadmap — eight weeks to a pilot-ready platform">
+    <Slide ariaLabel="Roadmap — eight weeks to a working simulated demo">
       <Reveal>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <SectionLabel index="11" title="Roadmap" />
@@ -57,7 +57,7 @@ export default function RoadmapSlide() {
       <Reveal delay={100}>
         <h2 className="mt-6 font-display text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.06] font-medium text-cream">
           Eight weeks to a{" "}
-          <span className="text-emerald-accent">pilot-ready platform.</span>
+          <span className="text-emerald-accent">working simulated demo.</span>
         </h2>
       </Reveal>
 
