@@ -66,20 +66,26 @@ const FRAMEWORK = [
     icon: FileText,
     title: "Open decisions (D1–D10)",
     items: [
-      "Instrument classification — pending counsel",
-      "Entity licensing map — pending counsel",
-      "Company-law process for tokenized equity",
-      "Payment and stablecoin permissions",
+      "D1 Instrument classification",
+      "D2 Issuer, platform, placement, custody, payment roles",
+      "D3 Company-law process for tokenized equity",
+      "D4 Whether an SPV is required for asset-backed structures",
+      "D5 Marketing and distribution by investor class",
+      "D6 Payment, FX and stablecoin permissions",
+      "D7 Tax treatment and reporting",
+      "D8 Registry, identity, accounting and banking integrations",
+      "D9 Willingness of SMEs, investors and institutions to adopt",
+      "D10 Production hosting, custody and security architecture",
     ],
   },
 ];
 
-export default function LegalSlide() {
+export default function AppendixLegalSlide() {
   return (
-    <Slide ariaLabel="Legal and regulatory — Uganda-first framework">
+    <Slide ariaLabel="Appendix — legal and regulatory framework">
       <Reveal>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <SectionLabel index="10" title="Legal & Regulatory" />
+          <SectionLabel index="A5" title="Appendix · Legal" />
           <Badge variant="outline">desk research · counsel pending</Badge>
         </div>
       </Reveal>
@@ -92,16 +98,16 @@ export default function LegalSlide() {
       </Reveal>
 
       <Reveal delay={220}>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-fog md:text-base">
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-fog md:text-base">
           Uganda&apos;s capital markets are governed by a comprehensive regulatory
-          framework. We will operate through licensed partners, not around them.
-          Ten open decisions (<span className="font-mono tabular-nums text-cream">D1–D10</span>) are tracked and require qualified counsel
+          framework. We will operate through licensed partners. Ten open
+          decisions (<span className="font-mono tabular-nums text-cream">D1–D10</span>) are tracked and require qualified counsel
           before any live issuance.
         </p>
       </Reveal>
 
       <Reveal delay={340}>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FRAMEWORK.map((block, i) => (
             <Reveal key={block.title} delay={340 + i * 100}>
               <div className="editorial-card h-full rounded-none p-5">

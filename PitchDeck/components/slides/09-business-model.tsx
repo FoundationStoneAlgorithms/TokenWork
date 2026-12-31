@@ -15,33 +15,33 @@ import { Reveal } from "@/components/presentation/reveal";
 import { Badge } from "@/components/ui/badge";
 
 const CUSTOMERS = [
-  { icon: Building2, label: "SME issuers", note: "equity capital formation" },
-  { icon: Layers, label: "Institutional investors", note: "portfolio diversification" },
-  { icon: Handshake, label: "Financial institutions", note: "infrastructure integration" },
-  { icon: Percent, label: "Professional partners", note: "legal, audit, advisory" },
+  { icon: Building2, label: "SME issuers", note: "Businesses raising equity" },
+  { icon: Layers, label: "Institutional investors", note: "Looking to diversify" },
+  { icon: Handshake, label: "Financial institutions", note: "Plugging into the rails" },
+  { icon: Percent, label: "Professional partners", note: "Legal, audit, and advisory" },
 ];
 
 const REVENUE = [
-  { icon: Upload, label: "Platform subscription", note: "issuer and investor accounts" },
-  { icon: Plug, label: "Transaction fees", note: "per offering and allocation" },
-  { icon: Layers, label: "API & white-label licensing", note: "institutional integrations" },
-  { icon: LifeBuoy, label: "Professional services", note: "onboarding, compliance enablement" },
+  { icon: Upload, label: "Platform subscription", note: "Issuer and investor accounts" },
+  { icon: Plug, label: "Transaction fees", note: "When an offering or allocation happens" },
+  { icon: Layers, label: "API and white-label licensing", note: "For institutional partners" },
+  { icon: LifeBuoy, label: "Professional services", note: "Onboarding and compliance support" },
 ];
 
 export default function BusinessModelSlide() {
   return (
-    <Slide ariaLabel="Business model — high level">
+    <Slide ariaLabel="Business model — we earn when capital moves">
       <Reveal>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <SectionLabel index="13" title="Business Model" />
-          <Badge variant="outline">directional — shaped by pilot learning</Badge>
+          <SectionLabel index="09" title="Business Model" />
+          <Badge variant="outline">No fee numbers yet — pilot will set them</Badge>
         </div>
       </Reveal>
 
       <Reveal delay={100}>
         <h2 className="mt-6 font-display text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.06] font-medium text-cream">
-          Infrastructure fees.{" "}
-          <span className="text-emerald-accent">Shared with the ecosystem.</span>
+          We earn{" "}
+          <span className="text-emerald-accent">when capital moves.</span>
         </h2>
       </Reveal>
 
@@ -49,7 +49,7 @@ export default function BusinessModelSlide() {
         <Reveal delay={260}>
           <div className="editorial-card h-full rounded-none p-6">
             <div className="font-mono text-[10px] tracking-[0.26em] text-gold uppercase">
-              Customers
+              Who we serve
             </div>
             <ul className="mt-5 flex flex-col divide-y divide-line">
               {CUSTOMERS.map((c) => (
@@ -70,7 +70,7 @@ export default function BusinessModelSlide() {
         <Reveal delay={360}>
           <div className="h-full rounded-none border border-gold-line bg-gold/[0.04] p-6">
             <div className="font-mono text-[10px] tracking-[0.26em] text-gold uppercase">
-              Revenue streams
+              How we expect to earn
             </div>
             <ul className="mt-5 flex flex-col divide-y divide-gold-line/60">
               {REVENUE.map((r) => (
@@ -91,9 +91,9 @@ export default function BusinessModelSlide() {
 
       <Reveal delay={500}>
         <p className="mt-8 text-center text-[13px] leading-relaxed text-fog md:text-sm">
-          Kept deliberately high-level —{" "}
+          Pricing stays open on purpose.{" "}
           <span className="text-cream">
-            pricing and packaging follow what the pilot teaches us.
+            Packaging follows what the pilot teaches us.
           </span>
         </p>
       </Reveal>

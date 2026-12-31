@@ -55,12 +55,12 @@ const TOTAL_CRITERIA = CRITERIA_GROUPS.reduce(
   0
 );
 
-export default function MVPSlide() {
+export default function AppendixMVPSlide() {
   return (
-    <Slide ariaLabel="MVP — 8-week Bridge programme">
+    <Slide ariaLabel="Appendix — MVP acceptance criteria">
       <Reveal>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <SectionLabel index="12" title="MVP" />
+          <SectionLabel index="A4" title="Appendix · MVP Criteria" />
           <Badge variant="outline">8-week Bridge · Solana Devnet · simulated flow</Badge>
         </div>
       </Reveal>

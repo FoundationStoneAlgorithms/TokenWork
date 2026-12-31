@@ -12,7 +12,7 @@ export default function CoverSlide() {
       <div className="grid w-full items-center gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
         <div>
           <Reveal>
-            <Badge variant="gold">Seed Investment Presentation · 2026</Badge>
+            <Badge variant="gold">Pre-Seed Investment Presentation · 2026</Badge>
           </Reveal>
 
           <Reveal delay={100}>
@@ -23,11 +23,10 @@ export default function CoverSlide() {
 
           <Reveal delay={200}>
             <p className="mt-5 max-w-xl font-display text-[clamp(1.25rem,2.4vw,1.75rem)] leading-[1.3] text-fog">
-              Legally structured{" "}
+              Helping Uganda&apos;s growing businesses{" "}
               <span className="text-emerald-accent font-semibold">
-                capital markets infrastructure
-              </span>{" "}
-              for African SMEs.
+                raise equity, legally.
+              </span>
             </p>
           </Reveal>
 
@@ -57,31 +56,31 @@ export default function CoverSlide() {
             <div className="mt-8 space-y-4 border-t border-line pt-6">
               <div>
                 <div className="font-mono text-[9px] tracking-[0.22em] text-smoke uppercase">
-                  Initial commercial product
+                  First product
                 </div>
                 <div className="mt-1 text-sm font-medium text-cream">
-                  SME Equity Capital Formation
+                  Helping SMEs raise equity from investors
                 </div>
               </div>
               <div>
                 <div className="font-mono text-[9px] tracking-[0.22em] text-smoke uppercase">
-                  Core principle
+                  How we work
                 </div>
                 <div className="mt-1 text-sm font-medium text-cream">
-                  Rights before tokens · Compliance by design
+                  Legal rights first · Built to meet the rules
                 </div>
               </div>
               <div>
                 <div className="font-mono text-[9px] tracking-[0.22em] text-smoke uppercase">
-                  Planned architecture
+                  Stage
                 </div>
-                <div className="mt-1 font-mono text-xs text-gold-bright">
-                  Rust · PostgreSQL · Solana · Next.js
+                <div className="mt-1 text-sm font-medium text-cream">
+                  Planning and MVP · No capital raised yet
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 border-t border-line pt-4 font-mono text-[9px] tracking-[0.2em] text-smoke uppercase">
+            <div className="mt-8 border-t border-line pt-4 font-mono text-[9px] tracking-[0.14em] text-smoke uppercase">
               Foundation Stone Algorithms · Planning / MVP Stage
             </div>
           </div>

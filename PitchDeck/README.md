@@ -1,6 +1,6 @@
 # TokenWork Pitch Deck
 
-An interactive seed investment pitch deck for **TokenWork** — business capital markets infrastructure for African SMEs.
+An interactive pre-seed investment pitch deck for **TokenWork** — helping Uganda's growing businesses raise equity, legally.
 
 Built using the same design system and code architecture as [AuditLinkTrail PitchDeck](../AuditChain/PitchDeck).
 
@@ -47,27 +47,33 @@ Fraunces / Geist / IBM Plex Mono triad.
 
 ## Slides
 
+The main story is 13 slides for investors, licensed partners, and regulators.
+Technical and legal detail sits in a labelled appendix after the ask.
+
 | # | Slide | Key content |
 |---|---|---|
-| 01 | Cover | TokenWork brand mark, tagline |
-| 02 | The Problem | 2.57M enterprises, 25% credit access, six barriers |
-| 03 | The Opportunity | Uganda capital markets 5× growth, SME gap |
-| 04 | The Insight | Rights before tokens, compliance by design |
-| 05 | The Solution | Integrated 7-layer infrastructure |
-| 06 | How It Works | 7-step capital formation flow |
-| 07 | AI Agents | 3 bounded MVP agents |
-| 08 | Target Market | Uganda-first, 5 candidate segments |
-| 09 | Legal & Regulatory | CMA framework, D1–D10 open decisions |
-| 10 | Technology | Rust · PostgreSQL · Solana · Next.js |
-| 11 | MVP | 21 acceptance criteria, 8-week Bridge |
-| 12 | Business Model | 4 customer segments, 4 revenue streams |
-| 13 | Why Now | Regulations + capital + infrastructure aligned |
-| 14 | Roadmap | Phases 0–5 |
-| 15 | The Ask | Seed allocation: build, validate, prepare |
-| 16 | Closing | Vision statement |
+| 01 | Cover | Helping Uganda's growing businesses raise equity, legally |
+| 02 | The Problem | 2.57M enterprises, 25% credit access, CMA quote on bank loans |
+| 03 | The Opportunity | Market cap 5×, investor accounts 7.5×, fund assets 8.2× |
+| 04 | The Insight | Tokens don't fix this. Enforceable rights do. |
+| 05 | The Solution | One path from needing capital to owning a share |
+| 06 | How It Works | Four plain steps: papers, review, investor commit, ownership record |
+| 07 | Trust | Licensed partners, AI assists, CMA sandbox route |
+| 08 | First Customers | Exporting agro-processors; Uganda first |
+| 09 | Business Model | We earn when capital moves; no fee numbers |
+| 10 | Why Now | 2025 rules, investor growth, and usable rails |
+| 11 | Roadmap | Eight-week Bridge MVP, then phased expansion |
+| 12 | Team | Foundation Stone Algorithms studio |
+| 13 | The Ask | Pre-seed $350,000; use of funds; closing line |
+| A1 | Appendix · Sources | Public validation and source links |
+| A2 | Appendix · Technology | Rust · PostgreSQL · Solana · Next.js |
+| A3 | Appendix · AI Guardrails | 3 bounded MVP agents |
+| A4 | Appendix · MVP Criteria | 21 acceptance criteria |
+| A5 | Appendix · Legal | CMA framework and open decisions D1–D10 |
+| A6 | Appendix · Research | Market research forms |
 
 ## Notes
 
 - All data cited from public sources (CMA Uganda, World Bank, GROW/MGLSD, 2025–2026).
 - Demonstration flows are simulated. No live settlement, no legally effective issuance.
-- Investment amounts shown as directional only — to be agreed once real, never invented.
+- Pre-seed amounts: $350,000. UGX figures use 4,341 per USD on 31 Dec 2026.

@@ -55,11 +55,11 @@ const SOURCES = [
   },
 ];
 
-export default function ValidationSlide() {
+export default function AppendixSourcesSlide() {
   return (
-    <Slide ariaLabel="Independently documented — third-party validation">
+    <Slide ariaLabel="Appendix — sources and validation">
       <Reveal>
-        <SectionLabel index="04" title="Independently Documented" />
+        <SectionLabel index="A1" title="Appendix · Sources" />
       </Reveal>
 
       <Reveal delay={100}>

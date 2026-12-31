@@ -4,6 +4,7 @@ import { Building2, Factory, Sprout, Store, Truck } from "lucide-react";
 import { Slide } from "@/components/presentation/slide";
 import { SectionLabel } from "@/components/presentation/section-label";
 import { Reveal } from "@/components/presentation/reveal";
+import { SourceLink } from "@/components/presentation/source-link";
 
 const SEGMENTS = [
   {
@@ -28,17 +29,17 @@ const SEGMENTS = [
   },
 ];
 
-export default function TargetMarketSlide() {
+export default function FirstCustomersSlide() {
   return (
-    <Slide ariaLabel="Target market — Uganda SME issuers">
+    <Slide ariaLabel="First customers — exporting agro-processors">
       <Reveal>
-        <SectionLabel index="09" title="Target Market" />
+        <SectionLabel index="08" title="First Customers" />
       </Reveal>
 
       <Reveal delay={100}>
         <h2 className="mt-6 font-display text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.06] font-medium text-cream">
-          Uganda first.{" "}
-          <span className="text-emerald-accent">East Africa next.</span>
+          Starting with exporters stuck{" "}
+          <span className="text-emerald-accent">between harvest and payment.</span>
         </h2>
       </Reveal>
 
@@ -48,20 +49,26 @@ export default function TargetMarketSlide() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-none bg-gold px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.2em] text-ink uppercase">
                 <Sprout className="size-3.5" />
-                Primary focus
+                First customers
               </div>
               <h3 className="mt-5 font-display text-2xl font-semibold text-cream">
                 Exporting Agro-Processors
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-fog">
-                Coffee, tea, and cocoa processors face a documented working-capital gap
-                between purchasing/processing and export payment (CMA illustrates a{" "}
+                Coffee, tea, and cocoa processors often wait between buying and
+                processing a crop and getting paid for the export. CMA Uganda
+                illustrates this with a{" "}
                 <span className="font-mono font-semibold tabular-nums text-cream">UGX 10bn</span>{" "}
-                coffee order cycle).
+                coffee order cycle.
+              </p>
+              <p className="mt-3 font-mono text-[10px] tracking-wider text-smoke">
+                <SourceLink href="https://cmauganda.co.ug/2026/07/06/beyond-coffee-and-gold-how-capital-markets-can-power-ugandas-export-revolution/">
+                  CMA Uganda, Beyond Coffee and Gold
+                </SourceLink>
               </p>
             </div>
             <div className="mt-8 border-t border-line pt-4 font-mono text-[10px] tracking-[0.18em] text-smoke uppercase">
-              Jurisdictions activate only after legal & partner readiness
+              Uganda first. Other markets only after legal and partner readiness.
             </div>
           </div>
         </Reveal>

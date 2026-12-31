@@ -3,7 +3,7 @@ import { fontVariableClasses } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TokenWork — Seed Investment Pitch",
+  title: "TokenWork — Pre-Seed Investment Pitch",
   description:
     "TokenWork is business capital markets infrastructure — legally structured equity issuance for African SMEs. Built in Uganda with African roots, designed for global markets.",
   icons: {
