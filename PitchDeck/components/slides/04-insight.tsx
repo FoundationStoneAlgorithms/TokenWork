@@ -11,41 +11,42 @@ const INSIGHTS = [
     icon: Scale,
     heading: "Rights before tokens",
     body:
-      "A token is a technical representation. Legal rights, disclosures, and enforceability must come first — before any on-chain issuance.",
+      "A token is only a record. The investor's legal rights, the disclosures, and the ability to enforce them have to exist first.",
   },
   {
     num: "02",
     icon: Shield,
-    heading: "Compliance by design",
+    heading: "Rules built into the product",
     body:
-      "Eligibility rules, jurisdiction restrictions, and regulated-role boundaries are core product architecture — not an afterthought.",
+      "Who may invest, which country rules apply, and which licensed roles do what — these belong in the product itself.",
   },
   {
     num: "03",
     icon: Zap,
-    heading: "Infrastructure, not a marketplace",
+    heading: "A full path, not a minting tool",
     body:
-      "TokenWork is not a token-minting service. It is an integrated layer for identity, instruments, capital formation, ownership, and servicing.",
+      "TokenWork is not a service that prints tokens. It covers identity, the legal instrument, the raise, ownership, and later servicing.",
   },
 ];
 
 export default function InsightSlide() {
   return (
-    <Slide ariaLabel="The insight — rights before tokens">
+    <Slide ariaLabel="The insight — enforceable rights">
       <Reveal>
-        <SectionLabel index="05" title="The Insight" />
+        <SectionLabel index="04" title="The Insight" />
       </Reveal>
 
       <Reveal delay={100}>
         <div className="mt-6 border-l-2 border-gold pl-6">
           <h2 className="max-w-4xl font-display text-[clamp(1.9rem,4vw,3.3rem)] leading-[1.1] font-medium text-cream">
-            Tokenization without legal structure is{" "}
-            <span className="text-emerald-accent">theater.</span>
+            Tokens don&apos;t fix this.{" "}
+            <span className="text-emerald-accent">Enforceable rights do.</span>
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-fog md:text-base">
-            Most &quot;tokenization&quot; projects mint tokens first and hope legal rights follow.
-            We start from the opposite direction: enforceable legal instruments and compliance
-            workflows come first; the token is the programmable record of what exists in law.
+            Many tokenization projects create a token first and hope the legal
+            rights catch up. We start the other way: the legal instrument and
+            the compliance steps come first. The token is only the digital
+            record of what already exists in law.
           </p>
         </div>
       </Reveal>

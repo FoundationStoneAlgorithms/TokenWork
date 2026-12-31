@@ -85,7 +85,7 @@ export function KeyboardHelp({
           ))}
         </ul>
         <p className="mt-5 text-center font-mono text-[10px] tracking-[0.2em] text-smoke uppercase">
-          TokenWork — Seed Investment Presentation
+          TokenWork — Pre-Seed Investment Presentation
         </p>
       </div>
     </div>

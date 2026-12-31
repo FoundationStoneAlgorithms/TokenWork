@@ -15,30 +15,30 @@ import { Reveal } from "@/components/presentation/reveal";
 import { Badge } from "@/components/ui/badge";
 
 const LAYERS = [
-  { icon: Users, label: "Business identity & verification" },
-  { icon: FileText, label: "Legal instruments & disclosures" },
-  { icon: Briefcase, label: "Capital formation & offering distribution" },
-  { icon: CheckCircle, label: "Investor eligibility & subscription" },
-  { icon: Coins, label: "Settlement & ownership records" },
-  { icon: BookOpen, label: "Servicing & corporate actions" },
-  { icon: Globe, label: "APIs, SDKs & partner integrations" },
+  { icon: Users, label: "Confirm who the business is" },
+  { icon: FileText, label: "Prepare the legal papers and disclosures" },
+  { icon: Briefcase, label: "Run the raise and share the offer" },
+  { icon: CheckCircle, label: "Check that each investor may take part" },
+  { icon: Coins, label: "Record settlement and ownership" },
+  { icon: BookOpen, label: "Service the shares after the raise" },
+  { icon: Globe, label: "Connect banks, brokers, and partners" },
 ];
 
 export default function SolutionSlide() {
   return (
-    <Slide ariaLabel="The solution — integrated capital markets infrastructure">
+    <Slide ariaLabel="The solution — one path to ownership">
       <Reveal>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <SectionLabel index="06" title="The Solution" />
-          <Badge variant="outline">Uganda-first · multi-jurisdiction by design</Badge>
+          <SectionLabel index="05" title="The Solution" />
+          <Badge variant="outline">Uganda first · ready for other markets later</Badge>
         </div>
       </Reveal>
 
       <Reveal delay={100}>
         <h2 className="mt-6 max-w-4xl font-display text-[clamp(1.9rem,4vw,3.3rem)] leading-[1.08] font-medium text-cream">
-          One connected layer for{" "}
+          One path from &quot;we need capital&quot; to{" "}
           <span className="text-emerald-accent">
-            businesses, investors, and institutions.
+            &quot;you own a share.&quot;
           </span>
         </h2>
       </Reveal>
@@ -47,7 +47,7 @@ export default function SolutionSlide() {
         <Reveal delay={240}>
           <div className="editorial-card rounded-none p-6">
             <div className="font-mono text-[10px] tracking-[0.22em] text-gold uppercase">
-              Seven-layer platform stack
+              What the platform covers
             </div>
             <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
               {LAYERS.map((layer, i) => (
@@ -70,7 +70,7 @@ export default function SolutionSlide() {
           <div className="flex h-full flex-col gap-4">
             <div className="editorial-card rounded-none border-gold-line/60 p-6">
               <div className="font-mono text-[10px] tracking-[0.22em] text-gold-bright uppercase">
-                Four instrument families
+                Four kinds of instrument
               </div>
               <div className="mt-4 space-y-2.5">
                 {[
@@ -100,11 +100,12 @@ export default function SolutionSlide() {
 
             <div className="editorial-card rounded-none border-l-4 border-l-gold p-5">
               <div className="font-mono text-[10px] tracking-[0.22em] text-gold uppercase">
-                AI Agent Infrastructure
+                How AI is used
               </div>
               <p className="mt-2 text-xs leading-relaxed text-fog">
-                Bounded assistants for onboarding, financial extraction, and due-diligence
-                prep — deterministic systems and authorized humans decide.
+                Assistants help with onboarding, reading financial documents, and
+                preparing due diligence. The systems and authorised people still
+                make the decisions.
               </p>
             </div>
           </div>

@@ -53,15 +53,16 @@ export default function OpportunitySlide() {
 
       <Reveal delay={100}>
         <h2 className="mt-6 max-w-4xl font-display text-[clamp(2rem,4.3vw,3.5rem)] leading-[1.06] font-medium text-cream">
-          Capital markets are expanding rapidly —{" "}
-          <span className="text-emerald-accent">SMEs are still locked out.</span>
+          Ugandans are already investing.{" "}
+          <span className="text-emerald-accent">SMEs just can&apos;t reach them.</span>
         </h2>
       </Reveal>
 
       <Reveal delay={200}>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-fog md:text-base">
-              CMA Uganda data and the MTN / Airtel IPOs prove domestic investor appetite.
-              Yet no accessible, legally structured pathway exists for SMEs to raise equity.
+              Market figures from CMA Uganda, and the MTN and Airtel IPOs, show
+              that local investors will put money to work. What is missing is a
+              legal, usable path for SMEs to offer shares.
             </p>
             <p className="mt-2 font-mono text-[10px] tracking-wider text-smoke">
               CMA Uganda (Jul 2026): capital markets are &quot;another source of finance
@@ -118,6 +119,12 @@ export default function OpportunitySlide() {
             </div>
           ))}
         </div>
+        <p className="mt-3 font-mono text-[10px] tracking-wider text-smoke">
+          Market cap, investor accounts, and fund assets —{" "}
+          <SourceLink href="https://cmauganda.co.ug/2026/07/15/capital-markets-unlocking-ugandas-long-term-financing-potential-for-sustainable-economic-transformation/">
+            CMA Uganda, Jul 2026
+          </SourceLink>
+        </p>
       </Reveal>
 
       <Reveal delay={500}>

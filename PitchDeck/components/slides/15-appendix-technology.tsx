@@ -32,11 +32,11 @@ const STACK = [
   },
 ];
 
-export default function TechnologySlide() {
+export default function AppendixTechnologySlide() {
   return (
-    <Slide ariaLabel="Technology — the stack">
+    <Slide ariaLabel="Appendix — technology and architecture">
       <Reveal>
-        <SectionLabel index="11" title="Technology" />
+        <SectionLabel index="A2" title="Appendix · Technology" />
       </Reveal>
 
       <Reveal delay={100}>

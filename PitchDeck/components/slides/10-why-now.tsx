@@ -9,8 +9,8 @@ import { SourceLink } from "@/components/presentation/source-link";
 const REASONS = [
   {
     icon: Landmark,
-    heading: "CMA 2025 regulations live",
-    body: "Uganda's CMA (Offer of Securities) Regulations 2025 and CMA (Licensing and Approval) Regulations 2025 create the clearest regulatory environment for structured digital issuance yet.",
+    heading: "The 2025 rules are live",
+    body: "CMA Uganda's Offer of Securities Regulations 2025 and Licensing and Approval Regulations 2025 give a clearer rulebook for structured offers. The Regulatory Sandbox, launched in October 2025, is the supervised path for new products.",
     sources: [
       {
         label: "Offer of Securities Regulations 2025",
@@ -20,12 +20,16 @@ const REASONS = [
         label: "Licensing and Approval Regulations 2025",
         href: "https://cmauganda.co.ug/wp-content/plugins/download-attachments/includes/download.php?id=qwbi08pNmcU7NpJqN2F4Kw,,",
       },
+      {
+        label: "Sandbox launch, Oct 2025",
+        href: "https://cmauganda.co.ug/2025/10/08/cma-launches-regulatory-sandbox-to-accelerate-fintech-innovation/",
+      },
     ],
   },
   {
     icon: Globe,
-    heading: "Market capacity proven",
-    body: "Market cap 5×, funded investor accounts 7.5×, CIS AUM 8× — in 5 years. MTN and Airtel IPOs proved domestic appetite. The capital is there.",
+    heading: "Investors are already here",
+    body: "Market cap grew 5×, funded investor accounts 7.5×, and fund assets 8.2× in about five years. The MTN and Airtel IPOs showed local appetite. The capital is there.",
     sources: [{
       label: "CMA, Unlocking Long-Term Financing Potential",
       href: "https://cmauganda.co.ug/2026/07/15/capital-markets-unlocking-ugandas-long-term-financing-potential-for-sustainable-economic-transformation/",
@@ -33,8 +37,8 @@ const REASONS = [
   },
   {
     icon: Zap,
-    heading: "Infrastructure moment",
-    body: "Solana's throughput and cost profile make viable on-chain equity records economically sensible for the first time. Rust's safety properties match financial-infrastructure requirements.",
+    heading: "The rails can carry this now",
+    body: "Solana's speed and low cost make on-chain ownership records practical. Rust's safety properties match what financial infrastructure needs.",
     sources: [
       { label: "Solana transaction documentation", href: "https://solana.com/docs/core/transactions" },
       { label: "Solana fee documentation", href: "https://solana.com/docs/core/fees" },
@@ -43,8 +47,8 @@ const REASONS = [
   },
   {
     icon: Clock,
-    heading: "SME financing urgency",
-    body: "CMA's own 2026 publications make SME capital access a national capital-markets priority, and its 2026 public-exposure drafts show the framework still expanding. First-mover infrastructure advantage is available to those who build it right.",
+    heading: "SME finance is a stated priority",
+    body: "CMA's 2026 publications treat SME access to capital as a national markets priority, and 2026 drafts show the rulebook is still being filled in. The opening is for those who build it properly.",
     sources: [
       { label: "CMA, Beyond Coffee and Gold", href: "https://cmauganda.co.ug/2026/07/06/beyond-coffee-and-gold-how-capital-markets-can-power-ugandas-export-revolution/" },
       {
@@ -65,15 +69,15 @@ const REASONS = [
 
 export default function WhyNowSlide() {
   return (
-    <Slide ariaLabel="Why now — timing and market conditions">
+    <Slide ariaLabel="Why now — rules, investors, and rails">
       <Reveal>
-        <SectionLabel index="14" title="Why Now" />
+        <SectionLabel index="10" title="Why Now" />
       </Reveal>
 
       <Reveal delay={100}>
         <h2 className="mt-6 font-display text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.06] font-medium text-cream">
-          Regulations, capital, and infrastructure{" "}
-          <span className="text-emerald-accent">aligned for the first time.</span>
+          The rules, the investors and the rails{" "}
+          <span className="text-emerald-accent">arrived at once.</span>
         </h2>
       </Reveal>
 

@@ -33,12 +33,12 @@ const AGENTS = [
   },
 ];
 
-export default function AIAgentsSlide() {
+export default function AppendixAISlide() {
   return (
-    <Slide ariaLabel="AI agents — bounded, accountable, auditable">
+    <Slide ariaLabel="Appendix — AI agent guardrails">
       <Reveal>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <SectionLabel index="08" title="AI Agent Layer" />
+          <SectionLabel index="A3" title="Appendix · AI Guardrails" />
           <Badge variant="outline">MVP · 3 bounded agents</Badge>
         </div>
       </Reveal>

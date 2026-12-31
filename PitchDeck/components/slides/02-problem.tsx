@@ -14,11 +14,11 @@ import { Reveal } from "@/components/presentation/reveal";
 import { SourceLink } from "@/components/presentation/source-link";
 
 const BARRIERS = [
-  { icon: Lock, name: "Collateral", risk: "Unattainable for most SMEs" },
-  { icon: FileX, name: "Thin records", risk: "Limited formal credit history" },
-  { icon: Clock, name: "Slow cycles", risk: "Months of manual underwriting" },
+  { icon: Lock, name: "Collateral", risk: "Most SMEs cannot pledge enough" },
+  { icon: FileX, name: "Thin records", risk: "Little formal credit history" },
+  { icon: Clock, name: "Slow cycles", risk: "Months of manual review" },
   { icon: Banknote, name: "High cost", risk: "Loan rates up to 22%+" },
-  { icon: Users, name: "Closed networks", risk: "Capital gated by relationships" },
+  { icon: Users, name: "Closed networks", risk: "Capital depends on who you know" },
   { icon: AlertTriangle, name: "Opacity", risk: "Informal gatekeeping" },
 ];
 
@@ -33,15 +33,16 @@ export default function ProblemSlide() {
         <div>
           <Reveal delay={100}>
             <h2 className="font-display text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.06] font-medium text-cream">
-              Viable businesses are{" "}
-              <span className="text-emerald-accent">starved of patient capital.</span>
+              Good businesses{" "}
+              <span className="text-emerald-accent">can&apos;t get patient capital.</span>
             </h2>
           </Reveal>
 
           <Reveal delay={220}>
             <p className="mt-4 text-sm leading-relaxed text-fog md:text-base">
-              Bank financing is short-term, expensive, and collateral-heavy. Uganda&apos;s
-              capital markets remain largely untapped for SMEs despite rapid growth.
+              Bank loans are usually short, expensive, and tied to collateral.
+              Uganda&apos;s capital markets have grown quickly, but SMEs still have
+              no practical way to raise long-term equity.
             </p>
           </Reveal>
 
@@ -67,13 +68,18 @@ export default function ProblemSlide() {
               </SourceLink>
               ).
             </p>
-            <p className="mt-1.5 font-mono text-[10px] tracking-wider text-smoke">
-              CMA Uganda (Jul 2026): &quot;bank loans are often short-term, expensive, and
-              require substantial collateral&quot; —{" "}
-              <SourceLink href="https://cmauganda.co.ug/2026/07/06/beyond-coffee-and-gold-how-capital-markets-can-power-ugandas-export-revolution/">
-                Beyond Coffee and Gold
-              </SourceLink>
-            </p>
+            <blockquote className="mt-4 border-l-2 border-gold pl-4">
+              <p className="text-sm leading-relaxed text-cream">
+                &quot;Bank loans are often short-term, expensive, and require
+                substantial collateral.&quot;
+              </p>
+              <p className="mt-2 font-mono text-[10px] tracking-wider text-smoke">
+                CMA Uganda, Jul 2026 —{" "}
+                <SourceLink href="https://cmauganda.co.ug/2026/07/06/beyond-coffee-and-gold-how-capital-markets-can-power-ugandas-export-revolution/">
+                  Beyond Coffee and Gold
+                </SourceLink>
+              </p>
+            </blockquote>
           </Reveal>
         </div>
 
